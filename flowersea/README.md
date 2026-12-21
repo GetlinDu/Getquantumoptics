@@ -65,34 +65,39 @@
 
 ```text
 flowersea/
+├── flowersea.html            # ★ 零依赖纯 HTML 单文件即开即玩版（双击直接在浏览器运行，无需 Python）
 ├── assets/
 │   └── gameplay.png          # 实机对战与实时 GBS 光路截图
 ├── engine/
 │   ├── __init__.py
-│   ├── gaussian.py           # 连续变量高斯态与精确 Torontonian 阈值分布引擎
+│   ├── gaussian.py           # Python 连续变量高斯态与精确 Torontonian 阈值分布引擎
 │   └── gbs_fighter.py        # 4模 GBS + 4×(1:2) 单光子探测装置、256态解码器与自适应 AI
 ├── static/
-│   ├── index.html            # 游戏主界面与光路调控台
+│   ├── index.html            # Python 服务版前端页面
 │   ├── style.css             # 赛博光学街机主题样式
 │   └── game.js               # 60 FPS 格斗物理循环与实时 GBS 光路脉冲渲染
 ├── tests/
 │   └── test_gbs_fighter.py   # 物理精度基准与 256 态动作解码单元测试
-├── server.py                 # 本地多线程 HTTP 游戏后端服务
+├── server.py                 # 本地多线程 HTTP 游戏后端服务（可选）
 └── README.md
 ```
 
-### 启动游戏
+### 方式一：纯 HTML 单文件版（推荐 · 零部署门槛）
+
+无需安装 Python、无需配置环境或联网，直接在文件管理器中双击打开：
+
+- **[`flowersea/flowersea.html`](flowersea.html)**
+
+> 该单文件内嵌了基于高斯协方差主子式 Cholesky 分解与快速莫比乌斯变换的原生 JavaScript 精确 Torontonian 求解器（与 Python NumPy 双精度结果最大误差 `< 1e-14`，单次 256 态分布重算耗时 `< 0.2 ms`），并内置 Web Audio 合成街机打击与单光子探测音效，单独拷贝或转发这一个 `.html` 文件即可在任意电脑浏览器离线游玩。
+
+### 方式二：Python 本地服务与物理单元测试（面向科研扩展）
 
 在仓库根目录（已安装 [`uv`](https://docs.astral.sh/uv/)）执行：
 
 ```bash
+# 启动 Python 后端服务并自动打开浏览器 (默认 http://127.0.0.1:8765)
 uv run --script flowersea/server.py --open
-```
 
-服务默认监听 `http://127.0.0.1:8765` 并自动打开浏览器（支持 `--port` 自定义端口）。
-
-### 运行物理与逻辑单元测试
-
-```bash
+# 运行高斯光学物理基准与 256 态动作解码单元测试
 uv run --script flowersea/tests/test_gbs_fighter.py
 ```

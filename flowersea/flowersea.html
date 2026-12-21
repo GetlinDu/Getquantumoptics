@@ -1,0 +1,3393 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Flowersea · 量子拳皇：高斯玻色采样战纪 (纯HTML即开即玩版)</title>
+  <style>
+    :root {
+      --bg-dark: #070a14;
+      --bg-card: #0e1424;
+      --bg-card-alt: #131b30;
+      --border-subtle: rgba(94, 168, 255, 0.2);
+      --cyan: #25f4ee;
+      --cyan-dim: rgba(37, 244, 238, 0.16);
+      --amber: #ffb830;
+      --magenta: #ff3b8d;
+      --violet: #a96eff;
+      --emerald: #2ee59d;
+      --danger: #ff495c;
+      --text-main: #edf2ff;
+      --text-muted: #8e9ec2;
+      --font-sans: "Segoe UI", "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
+      --font-mono: "Cascadia Mono", "Consolas", "JetBrains Mono", monospace;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background: radial-gradient(circle at 20% 0%, #121c38 0%, var(--bg-dark) 62%);
+      color: var(--text-main);
+      font-family: var(--font-sans);
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      padding: 10px 18px;
+      background: rgba(10, 15, 28, 0.93);
+      border-bottom: 1px solid var(--border-subtle);
+      backdrop-filter: blur(10px);
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+    }
+
+    .badge-quantum {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      padding: 3px 8px;
+      border-radius: 4px;
+      background: linear-gradient(90deg, rgba(37, 244, 238, 0.18), rgba(46, 229, 157, 0.22));
+      border: 1px solid rgba(37, 244, 238, 0.45);
+      color: var(--cyan);
+    }
+
+    .brand h1 {
+      font-size: 20px;
+      font-weight: 800;
+      letter-spacing: 1px;
+      background: linear-gradient(90deg, #ffffff, #8be8ff);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .brand h1 .sub {
+      font-size: 14px;
+      font-weight: 600;
+      margin-left: 6px;
+      opacity: 0.88;
+    }
+
+    .top-controls {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      flex-wrap: wrap;
+    }
+
+    .segmented {
+      display: inline-flex;
+      background: #090e1a;
+      padding: 3px;
+      border-radius: 8px;
+      border: 1px solid var(--border-subtle);
+    }
+
+    .segmented.small .seg-btn {
+      padding: 4px 10px;
+      font-size: 12px;
+    }
+
+    .seg-btn {
+      background: transparent;
+      color: var(--text-muted);
+      border: none;
+      padding: 6px 12px;
+      font-size: 13px;
+      font-weight: 600;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+
+    .seg-btn:hover {
+      color: var(--text-main);
+    }
+
+    .seg-btn.active {
+      background: linear-gradient(135deg, rgba(37, 244, 238, 0.22), rgba(77, 136, 255, 0.3));
+      color: #ffffff;
+      box-shadow: 0 0 12px rgba(37, 244, 238, 0.2);
+    }
+
+    .toggle-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 10px;
+      border-radius: 8px;
+      background: var(--bg-card-alt);
+      border: 1px solid var(--border-subtle);
+      font-size: 12.5px;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .toggle-pill input {
+      accent-color: var(--cyan);
+      cursor: pointer;
+    }
+
+    .speed-group {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12.5px;
+      color: var(--text-muted);
+    }
+
+    .speed-group select {
+      background: var(--bg-card-alt);
+      color: var(--text-main);
+      border: 1px solid var(--border-subtle);
+      border-radius: 6px;
+      padding: 5px 8px;
+      font-size: 12.5px;
+    }
+
+    .btn {
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-card-alt);
+      color: var(--text-main);
+      padding: 6px 12px;
+      border-radius: 7px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .btn:hover {
+      border-color: var(--cyan);
+      transform: translateY(-1px);
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #1b6ef3, #17a5b8);
+      border-color: rgba(37, 244, 238, 0.5);
+    }
+
+    .btn-accent {
+      background: rgba(255, 184, 48, 0.14);
+      border-color: rgba(255, 184, 48, 0.45);
+      color: var(--amber);
+    }
+
+    .btn-small {
+      padding: 4px 10px;
+      font-size: 12px;
+      background: rgba(37, 244, 238, 0.14);
+      border-color: rgba(37, 244, 238, 0.45);
+      color: var(--cyan);
+    }
+
+    .layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 372px;
+      gap: 12px;
+      padding: 12px 14px 24px;
+      max-width: 1660px;
+      margin: 0 auto;
+    }
+
+    @media (max-width: 960px) {
+      .layout {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    .stage-column,
+    .inspector-column {
+      min-width: 0;
+      width: 100%;
+    }
+
+    .stage-column {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .arena-card,
+    .optics-card,
+    .panel-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 12px;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.42);
+      overflow: hidden;
+    }
+
+    #arenaCanvas,
+    #opticsCanvas {
+      display: block;
+      width: 100%;
+      height: auto;
+      background: #060913;
+    }
+
+    .controls-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 8px 14px;
+      background: #0a1020;
+      border-top: 1px solid rgba(94, 168, 255, 0.14);
+      flex-wrap: wrap;
+    }
+
+    .key-hints {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .hint-title {
+      color: var(--cyan);
+      font-weight: 700;
+    }
+
+    .key-hints small {
+      color: #6f82aa;
+    }
+
+    kbd {
+      display: inline-block;
+      padding: 1px 5px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: #fff;
+      background: #1c2744;
+      border: 1px solid #3c5284;
+      border-radius: 4px;
+      margin-right: 2px;
+    }
+
+    .quick-pad {
+      display: flex;
+      gap: 6px;
+    }
+
+    .pad-btn {
+      padding: 4px 9px;
+      border-radius: 5px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      border: 1px solid #334a7c;
+      background: #16223d;
+      color: #dce7ff;
+    }
+
+    .pad-btn:hover {
+      border-color: var(--cyan);
+      color: #fff;
+    }
+
+    .pad-btn.special {
+      background: rgba(169, 110, 255, 0.18);
+      border-color: rgba(169, 110, 255, 0.5);
+      color: #d6b9ff;
+    }
+
+    .pad-btn.super {
+      background: rgba(255, 59, 141, 0.18);
+      border-color: rgba(255, 59, 141, 0.55);
+      color: #ff9ec5;
+    }
+
+    .card-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 14px;
+      background: #0b1120;
+      border-bottom: 1px solid rgba(94, 168, 255, 0.15);
+      flex-wrap: wrap;
+    }
+
+    .header-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .card-header h2 {
+      font-size: 14.5px;
+      font-weight: 700;
+      color: #e4eeff;
+    }
+
+    .tactic-banner {
+      font-size: 12px;
+      padding: 2px 9px;
+      border-radius: 999px;
+      background: rgba(255, 184, 48, 0.14);
+      border: 1px solid rgba(255, 184, 48, 0.42);
+      color: var(--amber);
+    }
+
+    .header-right {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .shot-telemetry {
+      display: grid;
+      grid-template-columns: auto auto 1fr;
+      align-items: center;
+      gap: 14px;
+      padding: 9px 14px;
+      background: #090e1b;
+      border-top: 1px solid rgba(94, 168, 255, 0.15);
+      font-size: 12.5px;
+    }
+
+    @media (max-width: 900px) {
+      .shot-telemetry {
+        grid-template-columns: 1fr;
+        gap: 6px;
+      }
+    }
+
+    .shot-bits {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--cyan);
+      background: rgba(37, 244, 238, 0.08);
+      padding: 4px 8px;
+      border-radius: 6px;
+      border: 1px solid rgba(37, 244, 238, 0.25);
+    }
+
+    .shot-move {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .kof-cmd {
+      font-family: var(--font-mono);
+      font-weight: 800;
+      font-size: 12px;
+      padding: 2px 6px;
+      border-radius: 4px;
+      background: rgba(255, 59, 141, 0.2);
+      border: 1px solid rgba(255, 59, 141, 0.5);
+      color: #ff85b8;
+    }
+
+    .prob-pill {
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      color: var(--emerald);
+      background: rgba(46, 229, 157, 0.12);
+      padding: 2px 6px;
+      border-radius: 4px;
+    }
+
+    .shot-physics {
+      color: var(--text-muted);
+      font-size: 12px;
+      text-align: right;
+    }
+
+    .inspector-column {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .panel-card {
+      padding: 12px 14px;
+    }
+
+    .panel-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 10px;
+    }
+
+    .panel-header h3 {
+      font-size: 14px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .target-tag {
+      font-size: 11px;
+      padding: 2px 7px;
+      border-radius: 4px;
+      background: rgba(37, 244, 238, 0.14);
+      color: var(--cyan);
+      font-weight: 600;
+    }
+
+    .photon-badge {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--amber);
+      background: rgba(255, 184, 48, 0.12);
+      border: 1px solid rgba(255, 184, 48, 0.35);
+      padding: 2px 8px;
+      border-radius: 99px;
+    }
+
+    .sub-note {
+      font-size: 11px;
+      color: var(--emerald);
+    }
+
+    .sec-label {
+      display: block;
+      font-size: 11.5px;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+    }
+
+    .preset-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+      margin-bottom: 12px;
+    }
+
+    .preset-btn {
+      text-align: left;
+      padding: 6px 8px;
+      border-radius: 7px;
+      background: var(--bg-card-alt);
+      border: 1px solid rgba(94, 168, 255, 0.18);
+      color: var(--text-main);
+      cursor: pointer;
+      transition: all 0.14s ease;
+    }
+
+    .preset-btn:hover {
+      border-color: var(--cyan);
+    }
+
+    .preset-btn.active {
+      background: linear-gradient(135deg, rgba(37, 244, 238, 0.16), rgba(169, 110, 255, 0.16));
+      border-color: var(--cyan);
+    }
+
+    .preset-btn .p-title,
+    .preset-btn .p-sub {
+      pointer-events: none;
+    }
+
+    .preset-btn .p-title {
+      display: block;
+      font-size: 12px;
+      font-weight: 700;
+      margin-bottom: 2px;
+    }
+
+    .preset-btn .p-sub {
+      display: block;
+      font-size: 10.5px;
+      color: var(--text-muted);
+      line-height: 1.25;
+    }
+
+    .slider-group-title {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 2px;
+      font-size: 11.5px;
+      font-weight: 700;
+      color: #b7c8ec;
+      margin: 8px 0 6px;
+      border-top: 1px solid rgba(94, 168, 255, 0.12);
+      padding-top: 8px;
+    }
+
+    .slider-group-title small {
+      font-weight: 400;
+      font-size: 10.5px;
+      color: var(--amber);
+    }
+
+    .sliders-list {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .sliders-list.compact {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 5px 10px;
+    }
+
+    .slider-row {
+      display: grid;
+      grid-template-columns: 82px 1fr 44px;
+      align-items: center;
+      gap: 6px;
+      font-size: 11.5px;
+    }
+
+    .sliders-list.compact .slider-row {
+      grid-template-columns: 52px 1fr 38px;
+    }
+
+    .slider-row label {
+      color: var(--text-muted);
+      font-family: var(--font-mono);
+      font-size: 11px;
+      white-space: nowrap;
+    }
+
+    .slider-row input[type="range"] {
+      width: 100%;
+      accent-color: var(--cyan);
+      height: 5px;
+      cursor: pointer;
+    }
+
+    .slider-val {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      text-align: right;
+      color: var(--text-main);
+    }
+
+    .prob-bars {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .prob-row {
+      display: grid;
+      grid-template-columns: 86px 1fr 48px;
+      align-items: center;
+      gap: 8px;
+      font-size: 12px;
+    }
+
+    .prob-track {
+      height: 8px;
+      background: #080d19;
+      border-radius: 99px;
+      overflow: hidden;
+      border: 1px solid rgba(255, 255, 255, 0.06);
+    }
+
+    .prob-fill {
+      height: 100%;
+      border-radius: 99px;
+      transition: width 0.12s ease;
+    }
+
+    .prob-pct {
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      text-align: right;
+    }
+
+    .top-moves-header {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--text-muted);
+      margin: 11px 0 6px;
+      padding-top: 8px;
+      border-top: 1px solid rgba(94, 168, 255, 0.12);
+    }
+
+    .top-moves-list {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .top-move-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 12px;
+      padding: 4px 8px;
+      border-radius: 6px;
+      background: rgba(255, 255, 255, 0.03);
+    }
+
+    .top-move-item code {
+      font-family: var(--font-mono);
+      color: var(--cyan);
+      margin-right: 6px;
+    }
+
+    .tiny-help {
+      font-size: 11.5px;
+      color: var(--text-muted);
+      margin-bottom: 7px;
+    }
+
+    .manual-detectors-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 5px;
+      margin-bottom: 8px;
+    }
+
+    .det-toggle {
+      padding: 5px 4px;
+      border-radius: 6px;
+      background: #0b1222;
+      border: 1px solid rgba(94, 168, 255, 0.24);
+      color: var(--text-muted);
+      font-size: 11px;
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.12s ease;
+    }
+
+    .det-toggle strong {
+      display: block;
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      color: #b7c8ec;
+    }
+
+    .det-toggle.on {
+      background: rgba(37, 244, 238, 0.2);
+      border-color: var(--cyan);
+      color: #ffffff;
+      box-shadow: 0 0 10px rgba(37, 244, 238, 0.25);
+    }
+
+    .det-toggle.on strong {
+      color: var(--cyan);
+    }
+
+    .manual-decoded-box {
+      padding: 7px 9px;
+      border-radius: 7px;
+      background: #090f1d;
+      border: 1px solid rgba(169, 110, 255, 0.32);
+      font-size: 12px;
+      line-height: 1.45;
+    }
+
+    .shot-history {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      max-height: 145px;
+      overflow-y: auto;
+    }
+
+    .history-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      padding: 3px 7px;
+      border-radius: 5px;
+      background: rgba(255, 255, 255, 0.025);
+      color: var(--text-muted);
+    }
+
+    .history-row .who-p1 {
+      color: var(--cyan);
+      font-weight: 700;
+    }
+
+    .history-row .who-p2 {
+      color: var(--magenta);
+      font-weight: 700;
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="badge-quantum">FLOWERSEA · 纯HTML离线版 · GBS ħ=2</span>
+      <h1>量子拳皇 <span class="sub">高斯玻色采样战纪</span></h1>
+    </div>
+
+    <div class="top-controls">
+      <div class="segmented" id="modeSwitch">
+        <button type="button" class="seg-btn active" data-mode="human_vs_gbs" title="玩家键盘操控 P1，对战由 GBS 单光子探测实时驱动的 P2 量子人机">
+          🎮 玩家手操 vs GBS人机
+        </button>
+        <button type="button" class="seg-btn" data-mode="gbs_vs_gbs" title="双方均由各自的 4模压缩真空 GBS 光路实时采样驱动，玩家实时调控 P1 光路参数">
+          🔬 双GBS光路博弈
+        </button>
+      </div>
+
+      <label class="toggle-pill" title="开启后 P2 人机会根据双方距离、跳入与能量实时调节分束器网络与压缩度">
+        <input type="checkbox" id="adaptiveAiToggle" checked />
+        <span>人机自适应调光路</span>
+      </label>
+
+      <div class="speed-group">
+        <label for="sampleIntervalSelect">脉冲频率</label>
+        <select id="sampleIntervalSelect">
+          <option value="420">高频街机 (0.42s)</option>
+          <option value="620" selected>标准对战 (0.62s)</option>
+          <option value="980">教学慢放 (0.98s)</option>
+        </select>
+      </div>
+
+      <button type="button" class="btn" id="soundToggleBtn" title="开关内置 Web Audio 合成街机与单光子探测音效">🔊 音效</button>
+      <button type="button" class="btn btn-accent" id="pauseBtn">⏸ 暂停</button>
+      <button type="button" class="btn btn-primary" id="resetMatchBtn">↻ 重开回合</button>
+    </div>
+  </header>
+
+  <main class="layout">
+    <section class="stage-column">
+      <div class="arena-card">
+        <canvas id="arenaCanvas" width="1120" height="430"></canvas>
+
+        <div class="controls-bar" id="humanControlsBar">
+          <div class="key-hints">
+            <span class="hint-title">P1 键盘操作：</span>
+            <span><kbd>A</kbd><kbd>D</kbd> 后退/前进</span>
+            <span><kbd>W</kbd> 上跳</span>
+            <span><kbd>S</kbd> 下蹲</span>
+            <span><kbd>J</kbd> 出拳 <small>(6J崩拳/2J升龙)</small></span>
+            <span><kbd>K</kbd> 出腿 <small>(4K退踢/2K扫腿/跳K飞踢)</small></span>
+            <span><kbd>L</kbd> 防守 <small>(L+J当身反击)</small></span>
+            <span><kbd>U</kbd> 特殊必杀 <small>(2U高斯洪流炮)</small></span>
+          </div>
+          <div class="quick-pad">
+            <button type="button" class="pad-btn" data-act="jab_punch">拳 (J)</button>
+            <button type="button" class="pad-btn" data-act="mid_kick">腿 (K)</button>
+            <button type="button" class="pad-btn" data-act="photon_guard">防 (L)</button>
+            <button type="button" class="pad-btn special" data-act="vacuum_wave">必杀波 (U)</button>
+            <button type="button" class="pad-btn super" data-act="gaussian_beam_super">超必杀 (2U)</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="optics-card">
+        <div class="card-header">
+          <div class="header-left">
+            <h2>实时高斯玻色采样光路与一分为二单光子探测阵列</h2>
+            <span class="tactic-banner" id="liveTacticBanner">当前光路：四模均衡干涉光路</span>
+          </div>
+          <div class="header-right">
+            <div class="segmented small" id="inspectTargetSwitch">
+              <button type="button" class="seg-btn" data-target="p1">观测 P1 光路</button>
+              <button type="button" class="seg-btn active" data-target="p2">观测 P2 人机光路</button>
+            </div>
+            <button type="button" class="btn btn-small" id="manualPulseBtn" title="立即向当前观测的 GBS 装置触发一次单光子探测脉冲并驱动角色动作">
+              ⚡ 单次脉冲触发
+            </button>
+          </div>
+        </div>
+
+        <canvas id="opticsCanvas" width="1120" height="310"></canvas>
+
+        <div class="shot-telemetry" id="shotTelemetry">
+          <div class="shot-bits" id="latestBitsDisplay">
+            等待首次激光脉冲采样...
+          </div>
+          <div class="shot-move" id="latestMoveDisplay">
+            <span class="kof-cmd">--</span>
+            <strong id="latestMoveName">准备就绪</strong>
+            <span class="prob-pill" id="latestSampleProb">P = --%</span>
+          </div>
+          <div class="shot-physics" id="latestQuantumTag">
+            4路压缩真空态 S(rᵢ,φᵢ)|0⟩ → 6分束器 Clements 干涉网络 → 4组 50:50 一分为二单光子阈值探测器
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <aside class="inspector-column">
+      <div class="panel-card">
+        <div class="panel-header">
+          <h3>光路参数调控台 <span id="editingTargetLabel" class="target-tag">当前调节: P2 人机</span></h3>
+          <span class="photon-badge" id="meanPhotonBadge">⟨N⟩ = 1.52</span>
+        </div>
+
+        <div class="preset-section">
+          <label class="sec-label">量子战术预设态（一键切换分束器与压缩态）</label>
+          <div class="preset-grid" id="presetGrid"></div>
+        </div>
+
+        <div class="sliders-section">
+          <div class="slider-group-title">
+            <span>4路连续变量压缩真空输入 S(rₘ, φₘ)|0⟩</span>
+            <small>过高 r 会导致 ≥5 探测器齐响触发【量子过载】</small>
+          </div>
+          <div id="squeezingSliders" class="sliders-list"></div>
+
+          <div class="slider-group-title">
+            <span>Clements 分束器网络角度 θ₁..θ₆ & 探测效率 η</span>
+            <small>sin²θ 为分束反射耦合率</small>
+          </div>
+          <div id="bsSliders" class="sliders-list compact"></div>
+        </div>
+      </div>
+
+      <div class="panel-card">
+        <div class="panel-header">
+          <h3>精确 Torontonian 动作概率分布 (256态)</h3>
+          <span class="sub-note">Cholesky 无截断解析解</span>
+        </div>
+        <div id="categoryBars" class="prob-bars"></div>
+
+        <div class="top-moves-header">当前光路最高频派生招式 Top 5</div>
+        <div id="topMovesList" class="top-moves-list"></div>
+      </div>
+
+      <div class="panel-card">
+        <div class="panel-header">
+          <h3>单光子符合事件手动解码器 & 采样日志</h3>
+        </div>
+        <p class="tiny-help">点击下方 8 个单光子探测器模拟一次符合响应样本，即时查看角色解码动作：</p>
+        <div class="manual-detectors-grid" id="manualDetectorsGrid"></div>
+        <div class="manual-decoded-box" id="manualDecodedBox"></div>
+
+        <div class="top-moves-header">最近 GBS 探测脉冲样本流</div>
+        <div class="shot-history" id="shotHistory"></div>
+      </div>
+    </aside>
+  </main>
+
+  <script>
+  (() => {
+    "use strict";
+
+    // =========================================================================
+    // PART 1: EXACT CONTINUOUS-VARIABLE GAUSSIAN & TORONTONIAN GBS PHYSICS ENGINE
+    // Conventions: hbar = 2, xxpp quadrature ordering, vacuum covariance = I_{2N}.
+    // =========================================================================
+    const CLEMENTS_PAIRS = [
+      [0, 1], // BS 1 (Layer 1 top)
+      [2, 3], // BS 2 (Layer 1 bottom)
+      [1, 2], // BS 3 (Layer 2 center)
+      [0, 1], // BS 4 (Layer 3 top)
+      [2, 3], // BS 5 (Layer 3 bottom)
+      [1, 2], // BS 6 (Layer 4 center)
+    ];
+
+    const DETECTOR_METADATA = [
+      { index: 0, port: 1, sub: 1, code: "D1-1", label: "前进攻击", role: "身法/突进" },
+      { index: 1, port: 2, sub: 1, code: "D2-1", label: "后退防守", role: "身法/退防" },
+      { index: 2, port: 3, sub: 1, code: "D3-1", label: "上跳", role: "身法/腾空" },
+      { index: 3, port: 4, sub: 1, code: "D4-1", label: "下蹲", role: "身法/潜避" },
+      { index: 4, port: 1, sub: 2, code: "D1-2", label: "出拳", role: "武技/拳法" },
+      { index: 5, port: 2, sub: 2, code: "D2-2", label: "出腿", role: "武技/腿法" },
+      { index: 6, port: 3, sub: 2, code: "D3-2", label: "防守", role: "武技/护盾" },
+      { index: 7, port: 4, sub: 2, code: "D4-2", label: "角色特殊技能", role: "武技/必杀" },
+    ];
+
+    const QUANTUM_PRESETS = {
+      balanced_kof: {
+        id: "balanced_kof",
+        name: "均衡干涉流 · 标准量子格斗",
+        desc: "四路适度压缩配合 Clements 分束干涉，攻防跳蹲与派生连招均衡，过载率极低。",
+        config: {
+          squeezing_r: [0.68, 0.56, 0.52, 0.62],
+          squeezing_phi: [0.0, 0.4, 3.1416, 1.5708],
+          bs_theta: [0.52, 0.48, 0.64, 0.30, 0.35, 0.42],
+          bs_varphi: [0.0, 0.0, 0.25, 0.0, 0.0, 0.0],
+          eta: 0.94,
+        },
+      },
+      port1_rush_bunching: {
+        id: "port1_rush_bunching",
+        name: "端口1聚束流 · 突进崩拳压制",
+        desc: "将高压缩光子集中路由至探测端1，利用双光子聚束大幅提升「前进攻击+出拳=突进崩拳」触发率。",
+        config: {
+          squeezing_r: [0.98, 0.28, 0.26, 0.34],
+          squeezing_phi: [0.0, 0.0, 0.0, 0.0],
+          bs_theta: [0.12, 0.20, 0.15, 0.08, 0.15, 0.10],
+          bs_varphi: [0.0, 0.0, 0.0, 0.0, 0.0, 0.0],
+          eta: 0.95,
+        },
+      },
+      tmsv_aerial_kick: {
+        id: "tmsv_aerial_kick",
+        name: "双模纠缠流 · 凌空飞踢与退防",
+        desc: "在探测端2与3之间制备双模压缩纠缠态 (Δφ=π, 50:50分束)，高频触发跨模连招「凌空飞踢」与「完美退防」。",
+        config: {
+          squeezing_r: [0.22, 0.84, 0.84, 0.25],
+          squeezing_phi: [0.0, 0.0, 3.1416, 0.0],
+          bs_theta: [0.0, 0.0, 0.7854, 0.0, 0.0, 0.0],
+          bs_varphi: [0.0, 0.0, 0.0, 0.0, 0.0, 0.0],
+          eta: 0.95,
+        },
+      },
+      port4_super_cannon: {
+        id: "port4_super_cannon",
+        name: "端口4蓄能流 · 高斯洪流远程波",
+        desc: "向探测端4汇聚双模光子聚束，强化「压缩真空波」、「下段扫击」与「超必杀·高斯洪流炮」。",
+        config: {
+          squeezing_r: [0.35, 0.32, 0.25, 0.96],
+          squeezing_phi: [0.0, 0.0, 3.1416, 0.0],
+          bs_theta: [0.22, 0.14, 0.20, 0.10, 0.08, 0.12],
+          bs_varphi: [0.0, 0.0, 0.0, 0.0, 0.0, 0.0],
+          eta: 0.95,
+        },
+      },
+      iron_turtle_guard: {
+        id: "iron_turtle_guard",
+        name: "低压缩固防流 · 真空蓄气当身",
+        desc: "偏低压缩度维持高真空回气概率，光子集中于端口2与3的后退防守、护盾及刚体当身反击，几乎零过载。",
+        config: {
+          squeezing_r: [0.20, 0.64, 0.66, 0.24],
+          squeezing_phi: [0.0, 0.0, 1.5708, 0.0],
+          bs_theta: [0.08, 0.10, 0.55, 0.05, 0.08, 0.20],
+          bs_varphi: [0.0, 0.0, 0.0, 0.0, 0.0, 0.0],
+          eta: 0.94,
+        },
+      },
+      berserk_high_squeeze: {
+        id: "berserk_high_squeeze",
+        name: "极限高压缩 · 狂暴过载边缘",
+        desc: "四路压缩度 r 拉高至 1.05~1.18，EX 爆裂必杀与乱舞极多，但 ≥5 探测器齐响的「量子过载硬直」风险剧增！",
+        config: {
+          squeezing_r: [1.16, 1.05, 1.02, 1.14],
+          squeezing_phi: [0.0, 1.5708, 3.1416, 0.7854],
+          bs_theta: [0.65, 0.72, 0.78, 0.40, 0.45, 0.52],
+          bs_varphi: [0.2, 0.4, 0.6, 0.0, 0.3, 0.1],
+          eta: 0.96,
+        },
+      },
+    };
+
+    // Precompute 8-mode xxpp quadrature index lists for all 255 non-empty subsets
+    const SUBSET_QUAD_INDICES_8 = new Array(256);
+    for (let mask = 1; mask < 256; mask++) {
+      const modes = [];
+      for (let j = 0; j < 8; j++) {
+        if ((mask >> j) & 1) modes.push(j);
+      }
+      const qIdx = new Int32Array(modes.length * 2);
+      for (let i = 0; i < modes.length; i++) {
+        qIdx[i] = modes[i];
+        qIdx[i + modes.length] = modes[i] + 8;
+      }
+      SUBSET_QUAD_INDICES_8[mask] = qIdx;
+    }
+
+    const CHOL_SCRATCH = new Float64Array(256);
+
+    class GaussianStateJS {
+      constructor(numModes) {
+        this.numModes = numModes;
+        this.dim = 2 * numModes;
+        this.cov = new Float64Array(this.dim * this.dim);
+        for (let i = 0; i < this.dim; i++) {
+          this.cov[i * this.dim + i] = 1.0;
+        }
+      }
+
+      squeeze(mode, r, phi = 0.0) {
+        if (r === 0.0) return this;
+        const N = this.numModes;
+        const dim = this.dim;
+        const cov = this.cov;
+        const ch = Math.cosh(r);
+        const sh = Math.sinh(r);
+        const cp = Math.cos(phi);
+        const sp = Math.sin(phi);
+
+        const m_xx = ch - cp * sh;
+        const m_xp = -sp * sh;
+        const m_pp = ch + cp * sh;
+
+        const ix = mode;
+        const ip = mode + N;
+
+        for (let j = 0; j < dim; j++) {
+          const rx = cov[ix * dim + j];
+          const rp = cov[ip * dim + j];
+          cov[ix * dim + j] = m_xx * rx + m_xp * rp;
+          cov[ip * dim + j] = m_xp * rx + m_pp * rp;
+        }
+        for (let i = 0; i < dim; i++) {
+          const cx = cov[i * dim + ix];
+          const cpv = cov[i * dim + ip];
+          cov[i * dim + ix] = m_xx * cx + m_xp * cpv;
+          cov[i * dim + ip] = m_xp * cx + m_pp * cpv;
+        }
+        return this;
+      }
+
+      beamsplitter(ma, mb, theta, varphi = 0.0) {
+        if (theta === 0.0) return this;
+        const N = this.numModes;
+        const dim = this.dim;
+        const cov = this.cov;
+        const ct = Math.cos(theta);
+        const st = Math.sin(theta);
+        const cv = Math.cos(varphi);
+        const sv = Math.sin(varphi);
+
+        const idx0 = ma, idx1 = mb, idx2 = ma + N, idx3 = mb + N;
+        const idx = [idx0, idx1, idx2, idx3];
+        const B = [
+          [ct, -cv * st, 0.0, -sv * st],
+          [cv * st, ct, -sv * st, 0.0],
+          [0.0, sv * st, ct, -cv * st],
+          [sv * st, 0.0, cv * st, ct],
+        ];
+
+        const r0 = cov.slice(idx0 * dim, idx0 * dim + dim);
+        const r1 = cov.slice(idx1 * dim, idx1 * dim + dim);
+        const r2 = cov.slice(idx2 * dim, idx2 * dim + dim);
+        const r3 = cov.slice(idx3 * dim, idx3 * dim + dim);
+
+        for (let r = 0; r < 4; r++) {
+          const b0 = B[r][0], b1 = B[r][1], b2 = B[r][2], b3 = B[r][3];
+          const off = idx[r] * dim;
+          for (let j = 0; j < dim; j++) {
+            cov[off + j] = b0 * r0[j] + b1 * r1[j] + b2 * r2[j] + b3 * r3[j];
+          }
+        }
+
+        for (let i = 0; i < dim; i++) {
+          const off = i * dim;
+          const c0 = cov[off + idx0];
+          const c1 = cov[off + idx1];
+          const c2 = cov[off + idx2];
+          const c3 = cov[off + idx3];
+          for (let c = 0; c < 4; c++) {
+            cov[off + idx[c]] =
+              c0 * B[c][0] + c1 * B[c][1] + c2 * B[c][2] + c3 * B[c][3];
+          }
+        }
+        return this;
+      }
+
+      loss(mode, eta) {
+        if (eta >= 1.0) return this;
+        const N = this.numModes;
+        const dim = this.dim;
+        const cov = this.cov;
+        const s = Math.sqrt(eta);
+        const ix = mode;
+        const ip = mode + N;
+
+        for (let j = 0; j < dim; j++) {
+          cov[ix * dim + j] *= s;
+          cov[ip * dim + j] *= s;
+        }
+        for (let i = 0; i < dim; i++) {
+          cov[i * dim + ix] *= s;
+          cov[i * dim + ip] *= s;
+        }
+        cov[ix * dim + ix] += 1.0 - eta;
+        cov[ip * dim + ip] += 1.0 - eta;
+        return this;
+      }
+
+      meanPhotonNumbers() {
+        const N = this.numModes;
+        const dim = this.dim;
+        const out = new Float64Array(N);
+        for (let j = 0; j < N; j++) {
+          const vx = this.cov[j * dim + j];
+          const vp = this.cov[(j + N) * dim + (j + N)];
+          out[j] = 0.25 * (vx + vp - 2.0);
+        }
+        return out;
+      }
+
+      thresholdProbabilities8Mode() {
+        const dim = 16;
+        const A = new Float64Array(256);
+        for (let i = 0; i < 256; i++) {
+          A[i] = 0.5 * this.cov[i];
+        }
+        for (let d = 0; d < 16; d++) {
+          A[d * 16 + d] += 0.5;
+        }
+
+        const vacProbs = new Float64Array(256);
+        vacProbs[0] = 1.0;
+        const L = CHOL_SCRATCH;
+
+        for (let mask = 1; mask < 256; mask++) {
+          const qIdx = SUBSET_QUAD_INDICES_8[mask];
+          const m = qIdx.length;
+          let prodDiag = 1.0;
+          for (let i = 0; i < m; i++) {
+            const gi = qIdx[i] * dim;
+            const iOff = i * m;
+            for (let j = 0; j <= i; j++) {
+              let sum = A[gi + qIdx[j]];
+              const jOff = j * m;
+              for (let p = 0; p < j; p++) {
+                sum -= L[iOff + p] * L[jOff + p];
+              }
+              if (i === j) {
+                const diag = Math.sqrt(sum > 1e-18 ? sum : 1e-18);
+                L[iOff + i] = diag;
+                prodDiag *= diag;
+              } else {
+                L[iOff + j] = sum / L[jOff + j];
+              }
+            }
+          }
+          vacProbs[mask] = 1.0 / prodDiag;
+        }
+
+        // Fast Moebius Transform (inclusion-exclusion over vacuum projections)
+        const zeroIndexed = Float64Array.from(vacProbs);
+        for (let bit = 0; bit < 8; bit++) {
+          const step = 1 << bit;
+          const jump = step << 1;
+          for (let base = 0; base < 256; base += jump) {
+            for (let off = 0; off < step; off++) {
+              zeroIndexed[base + off] -= zeroIndexed[base + off + step];
+            }
+          }
+        }
+
+        const probs = new Float64Array(256);
+        let sumP = 0.0;
+        for (let mask = 0; mask < 256; mask++) {
+          const val = zeroIndexed[255 - mask];
+          const clamped = val > 0.0 ? val : 0.0;
+          probs[mask] = clamped;
+          sumP += clamped;
+        }
+        if (sumP > 0.0) {
+          const inv = 1.0 / sumP;
+          for (let mask = 0; mask < 256; mask++) probs[mask] *= inv;
+        }
+        return probs;
+      }
+    }
+
+    // 256-Pattern Complete Quantum-to-KOF Action Decoder
+    function decodeClickMask(mask) {
+      const m = mask & 0xff;
+      const bits = [0, 1, 2, 3, 4, 5, 6, 7].map((j) => (m >> j) & 1);
+      const [d_fwd, d_back, d_jump, d_crouch, d_punch, d_kick, d_guard, d_special] = bits;
+      const total_clicks = bits.reduce((a, b) => a + b, 0);
+      const port_coincidences = [0, 1, 2, 3].map((k) => Boolean(bits[k] && bits[k + 4]));
+      const same_port_count = port_coincidences.filter(Boolean).length;
+
+      const mk = (fields) => ({
+        mask: m,
+        clicks: bits,
+        total_clicks,
+        port_coincidences,
+        ...fields,
+      });
+
+      if (total_clicks === 0) {
+        return mk({
+          action_id: "idle_charge", name_zh: "真空调息", kof_notation: "5", category: "idle",
+          move_x: 0, stance_y: "stand", hit_level: "none", damage: 0, range_px: 0,
+          startup_frames: 6, recovery_frames: 10, energy_cost: 0, energy_gain: 7,
+          quantum_tag: "全真空投影 |0⟩⊗8 · 零光子涨落回气 (+7 能量)",
+        });
+      }
+
+      if (total_clicks >= 5) {
+        return mk({
+          action_id: "quantum_overload", name_zh: "量子过载硬直", kof_notation: "OVERLOAD", category: "overload",
+          move_x: 0, stance_y: "stand", hit_level: "none", damage: 0, range_px: 0,
+          startup_frames: 18, recovery_frames: 26, energy_cost: 0, energy_gain: 0,
+          quantum_tag: `多模高光子饱和 (${total_clicks}/8 探测器齐响) · 退相干破绽硬直`,
+        });
+      }
+
+      const cancel_x = Boolean(d_fwd && d_back);
+      const cancel_y = Boolean(d_jump && d_crouch);
+      const net_x = cancel_x ? 0 : (d_fwd ? 1 : (d_back ? -1 : 0));
+      const stance_y = cancel_y ? "stand" : (d_jump ? "jump" : (d_crouch ? "crouch" : "stand"));
+
+      const dirKey = `${net_x},${stance_y}`;
+      const dirMap = {
+        "-1,crouch": "1", "0,crouch": "2", "1,crouch": "3",
+        "-1,stand": "4",  "0,stand": "5",  "1,stand": "6",
+        "-1,jump": "7",   "0,jump": "8",   "1,jump": "9",
+      };
+      const numpad = dirMap[dirKey];
+
+      let q_prefix;
+      if (same_port_count >= 1) {
+        const portsStr = port_coincidences
+          .map((f, idx) => (f ? String(idx + 1) : ""))
+          .filter(Boolean)
+          .join(",");
+        q_prefix = `端口${portsStr} 多光子聚束 (n≥2)`;
+      } else if ((d_fwd || d_back || d_jump || d_crouch) && (d_punch || d_kick || d_guard || d_special)) {
+        q_prefix = "跨端口多模纠缠符合";
+      } else if (cancel_x || cancel_y) {
+        q_prefix = "反向身法相消干涉";
+      } else {
+        q_prefix = "单光子排斥响应";
+      }
+
+      const b_count = d_punch + d_kick + d_guard + d_special;
+
+      if (b_count === 0) {
+        if (net_x === 1 && stance_y === "jump") {
+          return mk({
+            action_id: "forward_jump_press", name_zh: "前跃突袭撞", kof_notation: "9", category: "move",
+            move_x: 2, stance_y: "jump", hit_level: "overhead", damage: 5, range_px: 78,
+            startup_frames: 8, recovery_frames: 12, energy_cost: 0, energy_gain: 4,
+            quantum_tag: `${q_prefix} · 前进攻击+上跳合成前跃压制`,
+          });
+        }
+        if (net_x === -1 && stance_y === "jump") {
+          return mk({
+            action_id: "back_jump_evade", name_zh: "后跃脱离", kof_notation: "7", category: "move",
+            move_x: -2, stance_y: "jump", hit_level: "none", damage: 0, range_px: 0,
+            startup_frames: 5, recovery_frames: 10, energy_cost: 0, energy_gain: 5,
+            quantum_tag: `${q_prefix} · 后退防守+上跳空中闪避`,
+          });
+        }
+        if (net_x === 1 && stance_y === "crouch") {
+          return mk({
+            action_id: "crouch_slide", name_zh: "潜行突进滑步", kof_notation: "3", category: "attack",
+            move_x: 2, stance_y: "crouch", hit_level: "low", damage: 7, range_px: 98,
+            startup_frames: 7, recovery_frames: 12, energy_cost: 0, energy_gain: 5,
+            quantum_tag: `${q_prefix} · 前进攻击+下蹲低身突袭`,
+          });
+        }
+        if (net_x === -1 && stance_y === "crouch") {
+          return mk({
+            action_id: "crouch_retreat_guard", name_zh: "下段退防", kof_notation: "1", category: "guard",
+            move_x: -1, stance_y: "crouch", hit_level: "none", damage: 0, range_px: 0,
+            startup_frames: 3, recovery_frames: 12, energy_cost: 0, energy_gain: 6,
+            quantum_tag: `${q_prefix} · 后退防守+下蹲防下段`,
+          });
+        }
+        if (net_x === 1) {
+          return mk({
+            action_id: "forward_attack", name_zh: "前进突击", kof_notation: "6", category: "attack",
+            move_x: 2, stance_y: "stand", hit_level: "mid", damage: 6, range_px: 84,
+            startup_frames: 6, recovery_frames: 10, energy_cost: 0, energy_gain: 5,
+            quantum_tag: `${q_prefix} · 探测端1-1触发疾进体术压制`,
+          });
+        }
+        if (net_x === -1) {
+          return mk({
+            action_id: "retreat_guard", name_zh: "后退防守", kof_notation: "4", category: "guard",
+            move_x: -2, stance_y: "stand", hit_level: "none", damage: 0, range_px: 0,
+            startup_frames: 3, recovery_frames: 11, energy_cost: 0, energy_gain: 6,
+            quantum_tag: `${q_prefix} · 探测端2-1触发后撤减伤残影`,
+          });
+        }
+        if (stance_y === "jump") {
+          return mk({
+            action_id: "jump", name_zh: "垂直腾空跳", kof_notation: "8", category: "move",
+            move_x: 0, stance_y: "jump", hit_level: "none", damage: 0, range_px: 0,
+            startup_frames: 4, recovery_frames: 12, energy_cost: 0, energy_gain: 4,
+            quantum_tag: `${q_prefix} · 探测端3-1触发腾空跃起躲下段/波`,
+          });
+        }
+        if (stance_y === "crouch") {
+          return mk({
+            action_id: "crouch", name_zh: "潜身下蹲", kof_notation: "2", category: "move",
+            move_x: 0, stance_y: "crouch", hit_level: "none", damage: 0, range_px: 0,
+            startup_frames: 3, recovery_frames: 10, energy_cost: 0, energy_gain: 5,
+            quantum_tag: `${q_prefix} · 探测端4-1触发潜身闪避高打点与远程波`,
+          });
+        }
+        return mk({
+          action_id: "interference_neutral", name_zh: "相消定身凝气", kof_notation: "5*", category: "idle",
+          move_x: 0, stance_y: "stand", hit_level: "none", damage: 0, range_px: 0,
+          startup_frames: 5, recovery_frames: 9, energy_cost: 0, energy_gain: 9,
+          quantum_tag: "反向探测端同时点击 · 动量相消干涉凝气 (+9 能量)",
+        });
+      }
+
+      if (d_special && (d_punch || d_kick)) {
+        return mk({
+          action_id: "ex_special_burst", name_zh: "EX 量子爆裂必杀",
+          kof_notation: d_punch ? `${numpad}AD` : `${numpad}BD`, category: "special",
+          move_x: net_x, stance_y, hit_level: stance_y === "crouch" ? "beam" : "projectile",
+          damage: 24, range_px: 460, startup_frames: 9, recovery_frames: 16, energy_cost: 28, energy_gain: 0,
+          quantum_tag: `${q_prefix} · 拳脚+特殊技能复合触发 EX 强化必杀`,
+        });
+      }
+      if (d_guard && d_special) {
+        return mk({
+          action_id: "photon_reflect_barrier", name_zh: "相位反射镜盾", kof_notation: `${numpad}CD`, category: "special",
+          move_x: net_x, stance_y, hit_level: "mid", damage: 16, range_px: 155,
+          startup_frames: 5, recovery_frames: 14, energy_cost: 18, energy_gain: 0,
+          quantum_tag: `${q_prefix} · 防守+特殊技能激发全方位脉冲护盾`,
+        });
+      }
+      if (d_guard && (d_punch || d_kick)) {
+        return mk({
+          action_id: "guard_cancel_counter", name_zh: "刚体当身反击", kof_notation: `${numpad}CD!`, category: "combo",
+          move_x: net_x, stance_y, hit_level: "mid", damage: 14, range_px: 122,
+          startup_frames: 4, recovery_frames: 13, energy_cost: 0, energy_gain: 6,
+          quantum_tag: `${q_prefix} · 防守+攻击同步触发 KOF 刚体反击`,
+        });
+      }
+      if (d_punch && d_kick) {
+        return mk({
+          action_id: "ex_combo_rush", name_zh: "拳脚乱舞连击", kof_notation: `${numpad}AB`, category: "combo",
+          move_x: net_x >= 0 ? 2 : 0, stance_y, hit_level: stance_y === "jump" ? "overhead" : "mid",
+          damage: 17, range_px: 125, startup_frames: 7, recovery_frames: 15, energy_cost: 0, energy_gain: 8,
+          quantum_tag: `${q_prefix} · 出拳+出腿双通道符合触发乱舞连段`,
+        });
+      }
+
+      if (d_special) {
+        if (stance_y === "crouch") {
+          return mk({
+            action_id: "gaussian_beam_super", name_zh: "超必杀·高斯洪流炮", kof_notation: `${numpad}D`, category: "special",
+            move_x: 0, stance_y: "crouch", hit_level: "beam", damage: 26, range_px: 560,
+            startup_frames: 10, recovery_frames: 18, energy_cost: 30, energy_gain: 0,
+            quantum_tag: `${q_prefix} · 端口4双光子聚束激发贯穿激光炮`,
+          });
+        }
+        if (net_x === 1) {
+          return mk({
+            action_id: "phantom_dash_slash", name_zh: "玻色瞬影突斩", kof_notation: "6D", category: "special",
+            move_x: 3, stance_y, hit_level: "mid", damage: 21, range_px: 210,
+            startup_frames: 7, recovery_frames: 15, energy_cost: 22, energy_gain: 0,
+            quantum_tag: `${q_prefix} · 前进+特殊技能触发高速突进斩`,
+          });
+        }
+        if (stance_y === "jump") {
+          return mk({
+            action_id: "aerial_photon_dive", name_zh: "空投光子星爆", kof_notation: `${numpad}D`, category: "special",
+            move_x: net_x, stance_y: "jump", hit_level: "projectile", damage: 19, range_px: 380,
+            startup_frames: 8, recovery_frames: 14, energy_cost: 20, energy_gain: 0,
+            quantum_tag: `${q_prefix} · 上跳+特殊技能空中斜射光子弹`,
+          });
+        }
+        return mk({
+          action_id: "vacuum_wave", name_zh: "压缩真空波", kof_notation: `${numpad}D`, category: "special",
+          move_x: net_x, stance_y: "stand", hit_level: "projectile", damage: 18, range_px: 450,
+          startup_frames: 8, recovery_frames: 14, energy_cost: 20, energy_gain: 0,
+          quantum_tag: `${q_prefix} · 探测端4-2发射远程压缩态光弹`,
+        });
+      }
+
+      if (d_punch) {
+        if (net_x === 1 && stance_y === "stand") {
+          return mk({
+            action_id: "rush_punch", name_zh: "突进崩拳", kof_notation: "6A", category: "combo",
+            move_x: 2, stance_y: "stand", hit_level: "mid", damage: 15, range_px: 130,
+            startup_frames: 6, recovery_frames: 13, energy_cost: 0, energy_gain: 8,
+            quantum_tag: `${q_prefix} · 端口1双光子聚束重拳突袭`,
+          });
+        }
+        if (stance_y === "crouch") {
+          return mk({
+            action_id: "uppercut_punch", name_zh: "升龙对空勾拳", kof_notation: `${numpad}A`, category: "combo",
+            move_x: net_x, stance_y: "crouch", hit_level: "high", damage: 14, range_px: 108,
+            startup_frames: 5, recovery_frames: 13, energy_cost: 0, energy_gain: 7,
+            quantum_tag: `${q_prefix} · 下蹲+出拳形成对空升龙克制跳入`,
+          });
+        }
+        if (stance_y === "jump") {
+          return mk({
+            action_id: "jump_overhead_punch", name_zh: "跳压破蹲重拳", kof_notation: `${numpad}A`, category: "combo",
+            move_x: net_x * 2, stance_y: "jump", hit_level: "overhead", damage: 13, range_px: 104,
+            startup_frames: 6, recovery_frames: 12, energy_cost: 0, energy_gain: 7,
+            quantum_tag: `${q_prefix} · 上跳+出拳中段打点破除下蹲防`,
+          });
+        }
+        return mk({
+          action_id: "jab_punch", name_zh: "疾风直拳", kof_notation: `${numpad}A`, category: "attack",
+          move_x: net_x, stance_y: "stand", hit_level: "high", damage: 9, range_px: 96,
+          startup_frames: 4, recovery_frames: 9, energy_cost: 0, energy_gain: 6,
+          quantum_tag: `${q_prefix} · 探测端1-2触发高速轻拳抢帧`,
+        });
+      }
+
+      if (d_kick) {
+        if (net_x === -1 && stance_y === "stand") {
+          return mk({
+            action_id: "fadeaway_kick", name_zh: "后撤回旋反击腿", kof_notation: "4B", category: "combo",
+            move_x: -2, stance_y: "stand", hit_level: "mid", damage: 14, range_px: 138,
+            startup_frames: 6, recovery_frames: 12, energy_cost: 0, energy_gain: 8,
+            quantum_tag: `${q_prefix} · 端口2双光子聚束边退边踢牵制`,
+          });
+        }
+        if (stance_y === "jump") {
+          return mk({
+            action_id: "flying_kick", name_zh: "凌空飞踢", kof_notation: `${numpad}B`, category: "combo",
+            move_x: net_x >= 0 ? 2 : -1, stance_y: "jump", hit_level: "overhead", damage: 16, range_px: 144,
+            startup_frames: 7, recovery_frames: 13, energy_cost: 0, energy_gain: 8,
+            quantum_tag: `${q_prefix} · 上跳+出腿跨模纠缠远距飞踢`,
+          });
+        }
+        if (stance_y === "crouch") {
+          return mk({
+            action_id: "low_sweep", name_zh: "下段扫堂腿", kof_notation: `${numpad}B`, category: "combo",
+            move_x: net_x, stance_y: "crouch", hit_level: "low", damage: 13, range_px: 128,
+            startup_frames: 6, recovery_frames: 13, energy_cost: 0, energy_gain: 7,
+            quantum_tag: `${q_prefix} · 下蹲+出腿低段扫击破站立防`,
+          });
+        }
+        return mk({
+          action_id: "mid_kick", name_zh: "重摆横踢", kof_notation: `${numpad}B`, category: "attack",
+          move_x: net_x, stance_y: "stand", hit_level: "mid", damage: 11, range_px: 122,
+          startup_frames: 6, recovery_frames: 11, energy_cost: 0, energy_gain: 6,
+          quantum_tag: `${q_prefix} · 探测端2-2中距离横踢压制`,
+        });
+      }
+
+      if (stance_y === "jump") {
+        return mk({
+          action_id: "aerial_guard", name_zh: "空中光子绝对护盾", kof_notation: `${numpad}C`, category: "guard",
+          move_x: net_x, stance_y: "jump", hit_level: "none", damage: 0, range_px: 0,
+          startup_frames: 2, recovery_frames: 13, energy_cost: 0, energy_gain: 9,
+          quantum_tag: `${q_prefix} · 端口3双光子聚束开启空中无敌防`,
+        });
+      }
+      if (stance_y === "crouch") {
+        return mk({
+          action_id: "low_guard", name_zh: "下段固防盾", kof_notation: `${numpad}C`, category: "guard",
+          move_x: net_x, stance_y: "crouch", hit_level: "none", damage: 0, range_px: 0,
+          startup_frames: 2, recovery_frames: 12, energy_cost: 0, energy_gain: 8,
+          quantum_tag: `${q_prefix} · 下蹲+防守完全格挡下段与光弹`,
+        });
+      }
+      if (net_x === -1) {
+        return mk({
+          action_id: "perfect_retreat_guard", name_zh: "完美退防结界", kof_notation: "4C", category: "guard",
+          move_x: -1, stance_y: "stand", hit_level: "none", damage: 0, range_px: 0,
+          startup_frames: 2, recovery_frames: 13, energy_cost: 0, energy_gain: 10,
+          quantum_tag: `${q_prefix} · 后退防守+防守双护盾零伤回能`,
+        });
+      }
+      return mk({
+        action_id: "photon_guard", name_zh: "光子相位护盾", kof_notation: `${numpad}C`, category: "guard",
+        move_x: net_x, stance_y: "stand", hit_level: "none", damage: 0, range_px: 0,
+        startup_frames: 2, recovery_frames: 12, energy_cost: 0, energy_gain: 8,
+        quantum_tag: `${q_prefix} · 探测端3-2展开正面格挡护盾`,
+      });
+    }
+
+    const ACTION_TABLE = Array.from({ length: 256 }, (_, mask) => decodeClickMask(mask));
+
+    function clampConfig(raw) {
+      const clamp = (v, lo, hi) => Math.max(lo, Math.min(hi, Number(v) || 0));
+      return {
+        squeezing_r: [0, 1, 2, 3].map((i) => clamp(raw.squeezing_r?.[i] ?? 0.5, 0.0, 1.65)),
+        squeezing_phi: [0, 1, 2, 3].map((i) => Number(raw.squeezing_phi?.[i] ?? 0.0)),
+        bs_theta: [0, 1, 2, 3, 4, 5].map((i) => clamp(raw.bs_theta?.[i] ?? 0.0, 0.0, Math.PI / 2)),
+        bs_varphi: [0, 1, 2, 3, 4, 5].map((i) => Number(raw.bs_varphi?.[i] ?? 0.0)),
+        eta: clamp(raw.eta ?? 0.94, 0.05, 1.0),
+      };
+    }
+
+    class GBSFighterDeviceJS {
+      constructor(initialConfig) {
+        this.config = clampConfig(initialConfig || QUANTUM_PRESETS.balanced_kof.config);
+        this.probs = new Float64Array(256);
+        this.cdf = new Float64Array(256);
+        this.cachedAnalytics = null;
+        this._rebuild();
+      }
+
+      configure(newConfig) {
+        this.config = clampConfig(newConfig);
+        this._rebuild();
+        return this.cachedAnalytics;
+      }
+
+      _rebuild() {
+        const cfg = this.config;
+        const st = new GaussianStateJS(8);
+
+        for (let m = 0; m < 4; m++) {
+          st.squeeze(m, cfg.squeezing_r[m], cfg.squeezing_phi[m]);
+        }
+        for (let b = 0; b < 6; b++) {
+          const [ma, mb] = CLEMENTS_PAIRS[b];
+          st.beamsplitter(ma, mb, cfg.bs_theta[b], cfg.bs_varphi[b]);
+        }
+
+        const preLossPhotons = st.meanPhotonNumbers();
+        for (let m = 0; m < 4; m++) {
+          st.loss(m, cfg.eta);
+        }
+
+        const quarterPi = Math.PI / 4.0;
+        for (let k = 0; k < 4; k++) {
+          st.beamsplitter(k, k + 4, quarterPi, 0.0);
+        }
+
+        this.probs = st.thresholdProbabilities8Mode();
+        let acc = 0.0;
+        for (let i = 0; i < 256; i++) {
+          acc += this.probs[i];
+          this.cdf[i] = acc;
+        }
+        this.cdf[255] = 1.0;
+
+        // Compute analytics
+        const detClickProbs = new Array(8).fill(0.0);
+        const categoryProbs = {
+          idle: 0.0, move: 0.0, attack: 0.0, combo: 0.0, guard: 0.0, special: 0.0, overload: 0.0,
+        };
+        const moveMap = {};
+
+        for (let mask = 0; mask < 256; mask++) {
+          const p = this.probs[mask];
+          for (let j = 0; j < 8; j++) {
+            if ((mask >> j) & 1) detClickProbs[j] += p;
+          }
+          const info = ACTION_TABLE[mask];
+          categoryProbs[info.category] += p;
+          if (!moveMap[info.action_id]) {
+            moveMap[info.action_id] = {
+              action_id: info.action_id,
+              name_zh: info.name_zh,
+              kof_notation: info.kof_notation,
+              category: info.category,
+              prob: 0.0,
+            };
+          }
+          moveMap[info.action_id].prob += p;
+        }
+
+        const portBunching = [];
+        for (let k = 0; k < 4; k++) {
+          let coinc = 0.0;
+          const bitPair = (1 << k) | (1 << (k + 4));
+          for (let mask = 0; mask < 256; mask++) {
+            if ((mask & bitPair) === bitPair) coinc += this.probs[mask];
+          }
+          const indep = detClickProbs[k] * detClickProbs[k + 4];
+          portBunching.push({
+            port: k + 1,
+            coincidence_prob: coinc,
+            independent_baseline: indep,
+            bunching_ratio: indep > 1e-9 ? coinc / indep : 0.0,
+            mean_photons: preLossPhotons[k] * cfg.eta,
+          });
+        }
+
+        const topMoves = Object.values(moveMap)
+          .sort((a, b) => b.prob - a.prob)
+          .slice(0, 8);
+
+        const allMeans = st.meanPhotonNumbers();
+        let meanTotal = 0.0;
+        for (let j = 0; j < 8; j++) meanTotal += allMeans[j];
+
+        this.cachedAnalytics = {
+          config: JSON.parse(JSON.stringify(cfg)),
+          mean_total_photons: meanTotal,
+          detector_click_probs: detClickProbs,
+          port_bunching: portBunching,
+          category_probs: categoryProbs,
+          top_moves: topMoves,
+        };
+      }
+
+      sampleAction() {
+        const u = Math.random();
+        let lo = 0, hi = 255;
+        while (lo < hi) {
+          const mid = (lo + hi) >> 1;
+          if (u <= this.cdf[mid]) hi = mid;
+          else lo = mid + 1;
+        }
+        const action = { ...ACTION_TABLE[lo] };
+        action.sample_prob = this.probs[lo];
+        return action;
+      }
+    }
+
+    class AdaptiveQuantumControllerJS {
+      constructor(device) {
+        this.device = device;
+      }
+
+      adaptAndSample(context) {
+        if (!context || !context.adaptive) {
+          return {
+            shot: this.device.sampleAction(),
+            tactic: "manual_circuit",
+            tactic_label: "自定义量子光路采样",
+            analytics: this.device.cachedAnalytics,
+          };
+        }
+
+        const dist = context.distance ?? 240;
+        const oppAttacking = Boolean(context.opponent_attacking);
+        const oppJumping = Boolean(context.opponent_jumping);
+        const ownEnergy = context.own_energy ?? 40;
+        const ownHp = context.own_hp ?? 100;
+
+        let tactic_id, tactic_label, cfg;
+        if (oppAttacking && dist < 165) {
+          tactic_id = "iron_turtle_guard";
+          tactic_label = "敌方近身出招 → 切入【端口2/3 护盾当身光路】";
+          cfg = JSON.parse(JSON.stringify(QUANTUM_PRESETS.iron_turtle_guard.config));
+          cfg.squeezing_r[0] = 0.42;
+        } else if (oppJumping && dist < 210) {
+          tactic_id = "anti_air_entangle";
+          tactic_label = "敌方跳入 → 切入【端口1×4 下蹲升龙纠缠光路】";
+          cfg = {
+            squeezing_r: [0.80, 0.20, 0.18, 0.80],
+            squeezing_phi: [0.0, 0.0, 0.0, 3.1416],
+            bs_theta: [0.0, 0.0, 0.35, 0.15, 0.15, 0.35],
+            bs_varphi: [0.0, 0.0, 0.0, 0.0, 0.0, 0.0],
+            eta: 0.95,
+          };
+        } else if (dist > 290 && ownEnergy >= 24) {
+          tactic_id = "port4_super_cannon";
+          tactic_label = "远距且能量充沛 → 切入【端口4 压缩真空波/洪流光路】";
+          cfg = QUANTUM_PRESETS.port4_super_cannon.config;
+        } else if (dist > 235) {
+          tactic_id = "tmsv_aerial_kick";
+          tactic_label = "中远距离差合 → 切入【端口2×3 双模纠缠飞踢光路】";
+          cfg = JSON.parse(JSON.stringify(QUANTUM_PRESETS.tmsv_aerial_kick.config));
+          cfg.squeezing_r[0] = 0.52;
+        } else if (dist < 145) {
+          if (ownHp < 28 && ownEnergy >= 30) {
+            tactic_id = "desperation_burst";
+            tactic_label = "残血近身决死 → 切入【高压缩爆裂光路】";
+            cfg = {
+              squeezing_r: [0.92, 0.55, 0.35, 0.92],
+              squeezing_phi: [0.0, 0.5, 3.1416, 1.5708],
+              bs_theta: [0.30, 0.25, 0.45, 0.20, 0.20, 0.30],
+              bs_varphi: [0.0, 0.0, 0.2, 0.0, 0.0, 0.0],
+              eta: 0.95,
+            };
+          } else {
+            tactic_id = "port1_rush_bunching";
+            tactic_label = "近身贴战 → 切入【端口1 突进崩拳聚束光路】";
+            cfg = JSON.parse(JSON.stringify(QUANTUM_PRESETS.port1_rush_bunching.config));
+            cfg.squeezing_r[1] = 0.48;
+            cfg.squeezing_r[3] = 0.46;
+          }
+        } else {
+          tactic_id = "balanced_kof";
+          tactic_label = "中距离立回博弈 → 维持【四模均衡干涉光路】";
+          cfg = QUANTUM_PRESETS.balanced_kof.config;
+        }
+
+        const analytics = this.device.configure(cfg);
+        return {
+          shot: this.device.sampleAction(),
+          tactic: tactic_id,
+          tactic_label,
+          analytics,
+        };
+      }
+    }
+
+    // Expose physics engine for console inspection & numerical cross-checks
+    window.FlowerseaEngine = {
+      GaussianStateJS,
+      GBSFighterDeviceJS,
+      AdaptiveQuantumControllerJS,
+      QUANTUM_PRESETS,
+      ACTION_TABLE,
+      decodeClickMask,
+    };
+
+    // =========================================================================
+    // PART 2: ZERO-ASSET WEB AUDIO SYNTHESIZED ARCADE & QUANTUM CLICK SFX
+    // =========================================================================
+    const sfx = {
+      enabled: true,
+      ctx: null,
+      ensure() {
+        if (!this.enabled) return null;
+        if (!this.ctx) {
+          const AC = window.AudioContext || window.webkitAudioContext;
+          if (AC) this.ctx = new AC();
+        }
+        if (this.ctx && this.ctx.state === "suspended") {
+          this.ctx.resume().catch(() => {});
+        }
+        return this.ctx;
+      },
+      tone(freqStart, freqEnd, dur, type = "sine", vol = 0.06) {
+        const ctx = this.ensure();
+        if (!ctx) return;
+        const now = ctx.currentTime;
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = type;
+        osc.frequency.setValueAtTime(freqStart, now);
+        osc.frequency.exponentialRampToValueAtTime(Math.max(20, freqEnd), now + dur);
+        gain.gain.setValueAtTime(vol, now);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + dur);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start(now);
+        osc.stop(now + dur);
+      },
+      photonClick(count) {
+        if (count === 0) return;
+        this.tone(720 + count * 110, 1180 + count * 140, 0.045, "sine", 0.025);
+      },
+      hit(heavy = false) {
+        this.tone(heavy ? 210 : 300, 48, heavy ? 0.16 : 0.1, "sawtooth", heavy ? 0.09 : 0.06);
+      },
+      guard() {
+        this.tone(540, 880, 0.09, "triangle", 0.05);
+      },
+      laser(isBeam = false) {
+        this.tone(isBeam ? 960 : 680, isBeam ? 140 : 240, isBeam ? 0.28 : 0.16, "sawtooth", 0.065);
+      },
+      overload() {
+        this.tone(420, 95, 0.22, "square", 0.06);
+      },
+    };
+
+    // =========================================================================
+    // PART 3: ARCADE KOF GAME LOOP & LIVE GBS OPTICAL BENCH VISUALIZER
+    // =========================================================================
+    const arenaCanvas = document.getElementById("arenaCanvas");
+    const arenaCtx = arenaCanvas.getContext("2d");
+    const opticsCanvas = document.getElementById("opticsCanvas");
+    const opticsCtx = opticsCanvas.getContext("2d");
+
+    const GROUND_Y = 362;
+    const STAGE_LEFT = 65;
+    const STAGE_RIGHT = 1055;
+    const GRAVITY = 0.82;
+
+    const CATEGORY_META = {
+      attack: { label: "基础拳脚", color: "#38bdf8" },
+      combo: { label: "聚束/纠缠连招", color: "#25f4ee" },
+      special: { label: "特殊必杀技", color: "#a96eff" },
+      guard: { label: "光子护盾防守", color: "#2ee59d" },
+      move: { label: "身法位移", color: "#fbbf24" },
+      idle: { label: "真空调息回气", color: "#64748b" },
+      overload: { label: "量子过载硬直", color: "#ff495c" },
+    };
+
+    const p1Device = new GBSFighterDeviceJS(QUANTUM_PRESETS.balanced_kof.config);
+    const p2Device = new GBSFighterDeviceJS(QUANTUM_PRESETS.balanced_kof.config);
+    const p2Controller = new AdaptiveQuantumControllerJS(p2Device);
+
+    const app = {
+      mode: "human_vs_gbs",
+      inspectTarget: "p2",
+      adaptiveAi: true,
+      sampleIntervalMs: 620,
+      paused: false,
+      activePreset: { p1: "balanced_kof", p2: "balanced_kof" },
+      bench: {
+        p1: p1Device.cachedAnalytics,
+        p2: p2Device.cachedAnalytics,
+      },
+      latestShot: { p1: null, p2: null },
+      pulseAnim: {
+        p1: { t: 1.0, clicks: [0, 0, 0, 0, 0, 0, 0, 0] },
+        p2: { t: 1.0, clicks: [0, 0, 0, 0, 0, 0, 0, 0] },
+      },
+      manualTestBits: [1, 0, 0, 0, 1, 0, 0, 0],
+      shotLog: [],
+    };
+
+    const match = {
+      round: 1,
+      timer: 99,
+      timerAccumMs: 0,
+      p1Wins: 0,
+      p2Wins: 0,
+      koBannerTimer: 0,
+      koText: "",
+      hitstopFrames: 0,
+      shakeFrames: 0,
+      beamFlashFrames: 0,
+      projectiles: [],
+      particles: [],
+      floatTexts: [],
+      lastSampleTime: { p1: 0, p2: 0 },
+    };
+
+    function createFighter(id, name, x, facing, palette) {
+      return {
+        id, name, x, y: GROUND_Y, vx: 0, vy: 0, facing, palette,
+        hp: 100, trailHp: 100, energy: 40,
+        stance: "stand", state: "idle",
+        stateFrames: 0, totalStateFrames: 0,
+        currentMove: null, moveHitApplied: false,
+        comboCount: 0, comboTimer: 0,
+        guardFlash: 0, overloadSparks: 0,
+        ribbonPhase: Math.random() * 6.28,
+      };
+    }
+
+    let p1 = createFighter("p1", "武者 · 凯 K-ZERO", 290, 1, {
+      primary: "#25f4ee", secondary: "#1b76ff", cloth: "#e8f4ff",
+    });
+    let p2 = createFighter("p2", "量子宗师 · 九章 JZ-IV", 830, -1, {
+      primary: "#ff3b8d", secondary: "#a96eff", cloth: "#ffe8f3",
+    });
+
+    const keys = {};
+    window.addEventListener("keydown", (e) => {
+      if (["ArrowUp", "ArrowDown", "ArrowLeft", "ArrowRight", "Space"].includes(e.code)) {
+        e.preventDefault();
+      }
+      const k = e.key.toLowerCase();
+      const firstPress = !keys[k];
+      keys[k] = true;
+      keys[e.code] = true;
+      sfx.ensure();
+      if (firstPress && app.mode === "human_vs_gbs" && !app.paused && match.koBannerTimer === 0) {
+        handleHumanAttackTrigger(k);
+      }
+    });
+
+    window.addEventListener("keyup", (e) => {
+      keys[e.key.toLowerCase()] = false;
+      keys[e.code] = false;
+    });
+
+    function getHumanDirection() {
+      const left = keys["a"] || keys["ArrowLeft"];
+      const right = keys["d"] || keys["ArrowRight"];
+      const up = keys["w"] || keys["ArrowUp"];
+      const down = keys["s"] || keys["ArrowDown"];
+      const rawX = (right ? 1 : 0) - (left ? 1 : 0);
+      const relForward = rawX * p1.facing;
+      const stanceY = up && !down ? "jump" : (down && !up ? "crouch" : "stand");
+      return { rawX, relForward, stanceY };
+    }
+
+    function handleHumanAttackTrigger(key) {
+      if (["hitstun", "overload", "ko"].includes(p1.state)) return;
+      if (p1.state === "attack" && p1.stateFrames > 4) return;
+
+      const { relForward, stanceY } = getHumanDirection();
+      const d_fwd = relForward > 0 ? 1 : 0;
+      const d_back = relForward < 0 ? 1 : 0;
+      const d_jump = (stanceY === "jump" || p1.y < GROUND_Y - 8) ? 1 : 0;
+      const d_crouch = (!d_jump && stanceY === "crouch") ? 1 : 0;
+
+      const d_punch = key === "j" || keys["j"] ? 1 : 0;
+      const d_kick = key === "k" || keys["k"] ? 1 : 0;
+      const d_guard = key === "l" || keys["l"] ? 1 : 0;
+      const d_special = (key === "u" || key === "i") ? 1 : 0;
+
+      if (!d_punch && !d_kick && !d_guard && !d_special) return;
+      const bits = [d_fwd, d_back, d_jump, d_crouch, d_punch, d_kick, d_guard, d_special];
+      const mask = bits.reduce((acc, b, idx) => acc | ((b ? 1 : 0) << idx), 0);
+      executeFighterAction(p1, p2, ACTION_TABLE[mask], false);
+    }
+
+    function spawnParticles(x, y, color, count) {
+      for (let i = 0; i < count; i++) {
+        const ang = Math.random() * Math.PI * 2;
+        const spd = 2 + Math.random() * 6.5;
+        match.particles.push({
+          x, y,
+          vx: Math.cos(ang) * spd,
+          vy: Math.sin(ang) * spd - 1.2,
+          life: 16 + Math.floor(Math.random() * 14),
+          maxLife: 30,
+          color,
+          size: 2.5 + Math.random() * 3.5,
+        });
+      }
+    }
+
+    function spawnFloatText(x, y, text, color) {
+      let targetY = y;
+      for (const existing of match.floatTexts) {
+        if (Math.abs(existing.x - x) < 120 && Math.abs(existing.y - targetY) < 24) {
+          targetY = existing.y - 24;
+        }
+      }
+      match.floatTexts.push({ x, y: Math.max(58, targetY), text, color, life: 44 });
+    }
+
+    function executeFighterAction(actor, opponent, rawAction, fromQuantumSample = true) {
+      if (actor.hp <= 0 || match.koBannerTimer > 0) return;
+      if (["hitstun", "overload", "ko"].includes(actor.state) && actor.stateFrames > 0) return;
+      if (actor.state === "attack" && actor.stateFrames > 3) return;
+
+      let action = { ...rawAction };
+      if (action.energy_cost > 0 && actor.energy < action.energy_cost) {
+        action = {
+          ...action,
+          action_id: "energy_palm_fallback",
+          name_zh: "聚能脉冲掌 (蓄能)",
+          kof_notation: "5D*",
+          hit_level: "mid",
+          damage: 8,
+          range_px: 105,
+          startup_frames: 6,
+          recovery_frames: 11,
+          energy_cost: 0,
+          energy_gain: 15,
+        };
+      }
+
+      actor.energy = Math.max(0, Math.min(100, actor.energy - action.energy_cost + action.energy_gain));
+      actor.currentMove = action;
+      actor.moveHitApplied = false;
+
+      if (action.category === "overload") {
+        actor.state = "overload";
+        actor.stateFrames = 38;
+        actor.totalStateFrames = 38;
+        actor.overloadSparks = 38;
+        actor.vx = 0;
+        sfx.overload();
+        spawnFloatText(actor.x, actor.y - 125, "⚡量子过载破绽!", "#ff495c");
+        spawnParticles(actor.x, actor.y - 60, "#ff495c", 16);
+        return;
+      }
+
+      if (action.category === "idle") {
+        actor.state = "idle";
+        actor.stateFrames = 14;
+        actor.totalStateFrames = 14;
+        actor.stance = "stand";
+        if (fromQuantumSample) {
+          spawnFloatText(actor.x, actor.y - 115, `真空回气 +${action.energy_gain}`, "#7dd3fc");
+          spawnParticles(actor.x, actor.y - 50, "#38bdf8", 7);
+        }
+        return;
+      }
+
+      if (action.stance_y === "jump" && actor.y >= GROUND_Y - 2) {
+        actor.vy = -14.8;
+        actor.stance = "jump";
+      } else if (action.stance_y === "crouch" && actor.y >= GROUND_Y - 2) {
+        actor.stance = "crouch";
+      } else if (actor.y >= GROUND_Y - 2) {
+        actor.stance = "stand";
+      }
+
+      if (action.move_x !== 0) {
+        actor.vx = action.move_x * actor.facing * 4.4;
+      } else if (actor.y >= GROUND_Y - 2) {
+        actor.vx = 0;
+      }
+
+      if (action.category === "guard") {
+        actor.state = "guard";
+        actor.stateFrames = 22;
+        actor.totalStateFrames = 22;
+        actor.guardFlash = 22;
+        if (fromQuantumSample) spawnFloatText(actor.x, actor.y - 112, action.name_zh, "#2ee59d");
+        return;
+      }
+
+      if (action.category === "move" && action.damage === 0) {
+        actor.state = "move";
+        actor.stateFrames = 16;
+        actor.totalStateFrames = 16;
+        return;
+      }
+
+      const totalF = (action.startup_frames || 6) + (action.recovery_frames || 12) + 6;
+      actor.state = "attack";
+      actor.stateFrames = totalF;
+      actor.totalStateFrames = totalF;
+
+      if (action.category === "special" || action.category === "combo") {
+        const col = action.category === "special" ? "#d8b4fe" : actor.palette.primary;
+        spawnFloatText(actor.x, actor.y - 122, `${action.kof_notation} ${action.name_zh}!`, col);
+      }
+    }
+
+    function triggerGBSSample(fighterKey, forceInspectBanner = false) {
+      const actor = fighterKey === "p1" ? p1 : p2;
+      const opp = fighterKey === "p1" ? p2 : p1;
+      const distance = Math.abs(p1.x - p2.x);
+      const useAdaptive = fighterKey === "p2" && app.adaptiveAi;
+
+      let result;
+      if (useAdaptive) {
+        result = p2Controller.adaptAndSample({
+          adaptive: true,
+          distance,
+          opponent_attacking: opp.state === "attack",
+          opponent_jumping: opp.y < GROUND_Y - 25,
+          own_energy: actor.energy,
+          own_hp: actor.hp,
+        });
+      } else {
+        const dev = fighterKey === "p1" ? p1Device : p2Device;
+        result = {
+          shot: dev.sampleAction(),
+          tactic: "manual_circuit",
+          tactic_label: "自定义量子光路采样",
+          analytics: dev.cachedAnalytics,
+        };
+      }
+
+      app.bench[fighterKey] = result.analytics;
+      app.latestShot[fighterKey] = result.shot;
+      app.pulseAnim[fighterKey] = { t: 0.0, clicks: result.shot.clicks };
+      sfx.photonClick(result.shot.total_clicks);
+
+      app.shotLog.unshift({
+        who: fighterKey.toUpperCase(),
+        bits: result.shot.clicks.slice(0, 4).join("") + "|" + result.shot.clicks.slice(4, 8).join(""),
+        move: `${result.shot.kof_notation} ${result.shot.name_zh}`,
+        prob: (result.shot.sample_prob * 100).toFixed(1) + "%",
+      });
+      if (app.shotLog.length > 14) app.shotLog.pop();
+
+      if (app.inspectTarget === fighterKey || forceInspectBanner) {
+        updateTelemetryUI(fighterKey, result.tactic_label);
+        renderProbabilityPanel(fighterKey);
+        if (useAdaptive) syncSlidersToConfig(result.analytics.config);
+      }
+
+      executeFighterAction(actor, opp, result.shot, true);
+    }
+
+    function processActiveAttack(attacker, defender) {
+      const move = attacker.currentMove;
+      if (!move || attacker.moveHitApplied) return;
+      const elapsed = attacker.totalStateFrames - attacker.stateFrames;
+      if (elapsed < (move.startup_frames || 6)) return;
+
+      attacker.moveHitApplied = true;
+
+      if (move.hit_level === "projectile") {
+        const isDive = move.action_id === "aerial_photon_dive";
+        sfx.laser(false);
+        match.projectiles.push({
+          owner: attacker.id,
+          x: attacker.x + attacker.facing * 48,
+          y: attacker.y - (attacker.stance === "jump" ? 65 : 68),
+          vx: attacker.facing * (move.action_id === "ex_special_burst" ? 11.5 : 9.2),
+          vy: isDive ? 4.6 : 0,
+          radius: move.action_id === "ex_special_burst" ? 24 : 18,
+          damage: move.damage,
+          color: attacker.palette.primary,
+          name: move.name_zh,
+          life: 85,
+        });
+        spawnParticles(attacker.x + attacker.facing * 42, attacker.y - 68, attacker.palette.primary, 12);
+        return;
+      }
+
+      if (move.hit_level === "beam") {
+        sfx.laser(true);
+        match.beamFlashFrames = 18;
+        match.shakeFrames = 12;
+        const inFront = (defender.x - attacker.x) * attacker.facing > -10;
+        if (inFront && Math.abs(defender.x - attacker.x) <= move.range_px) {
+          applyHitToDefender(attacker, defender, move);
+        }
+        return;
+      }
+
+      if (move.damage <= 0) return;
+      const dx = (defender.x - attacker.x) * attacker.facing;
+      const dy = Math.abs(defender.y - attacker.y);
+      if (dx < -18 || dx > move.range_px) return;
+
+      if (move.hit_level === "high" && defender.stance === "crouch" && defender.y >= GROUND_Y - 4 && move.action_id !== "uppercut_punch") {
+        spawnFloatText(defender.x, defender.y - 88, "潜身闪避!", "#fbbf24");
+        return;
+      }
+      if (move.hit_level === "low" && defender.y < GROUND_Y - 32) {
+        spawnFloatText(defender.x, defender.y - 100, "腾空跃过!", "#fbbf24");
+        return;
+      }
+      if (dy > 96 && move.action_id !== "uppercut_punch") return;
+
+      applyHitToDefender(attacker, defender, move);
+    }
+
+    function applyHitToDefender(attacker, defender, move) {
+      if (defender.state === "attack" && defender.currentMove?.action_id === "guard_cancel_counter") {
+        sfx.guard();
+        spawnFloatText(defender.x, defender.y - 118, "刚体当身化解!", "#25f4ee");
+        spawnParticles(defender.x, defender.y - 65, "#25f4ee", 14);
+        defender.energy = Math.min(100, defender.energy + 10);
+        return;
+      }
+
+      const humanHoldingBack =
+        defender.id === "p1" &&
+        app.mode === "human_vs_gbs" &&
+        !["attack", "overload", "hitstun"].includes(defender.state) &&
+        getHumanDirection().relForward < 0;
+
+      if (defender.state === "guard" || humanHoldingBack) {
+        const defCrouch = defender.stance === "crouch";
+        const defAir = defender.y < GROUND_Y - 10;
+        let guardBroken = false;
+
+        if (move.hit_level === "overhead" && defCrouch) {
+          guardBroken = true;
+          spawnFloatText(defender.x, defender.y - 115, "中段破蹲防!", "#ffb830");
+        } else if (
+          move.hit_level === "low" && !defCrouch && !defAir &&
+          defender.currentMove?.action_id !== "perfect_retreat_guard"
+        ) {
+          guardBroken = true;
+          spawnFloatText(defender.x, defender.y - 115, "下段破站防!", "#ffb830");
+        }
+
+        if (!guardBroken) {
+          sfx.guard();
+          const perfect =
+            defender.currentMove?.action_id === "perfect_retreat_guard" ||
+            defender.currentMove?.action_id === "aerial_guard";
+          const chip = perfect ? 0 : Math.max(1, Math.round(move.damage * 0.15));
+          defender.hp = Math.max(1, defender.hp - chip);
+          defender.energy = Math.min(100, defender.energy + 6);
+          defender.vx = -defender.facing * 4.5;
+          defender.guardFlash = 14;
+          match.hitstopFrames = 3;
+          spawnFloatText(defender.x, defender.y - 105, perfect ? "完美零伤格挡!" : `光子护盾 -${chip}`, "#2ee59d");
+          spawnParticles(defender.x - defender.facing * 18, defender.y - 62, "#2ee59d", 10);
+          return;
+        }
+      }
+
+      let dmg = move.damage;
+      let tag = "";
+      if (defender.state === "overload") {
+        dmg = Math.round(dmg * 1.28);
+        tag = "过载暴击! ";
+      } else if (move.action_id === "uppercut_punch" && defender.y < GROUND_Y - 18) {
+        dmg = Math.round(dmg * 1.3);
+        tag = "对空COUNTER! ";
+      } else if (defender.state === "attack") {
+        dmg = Math.round(dmg * 1.12);
+        tag = "COUNTER! ";
+      }
+
+      sfx.hit(dmg >= 15);
+      defender.hp = Math.max(0, defender.hp - dmg);
+      defender.energy = Math.min(100, defender.energy + 5);
+      attacker.energy = Math.min(100, attacker.energy + 4);
+      attacker.comboCount += 1;
+      attacker.comboTimer = 75;
+
+      defender.state = defender.hp <= 0 ? "ko" : "hitstun";
+      defender.stateFrames = move.hit_level === "low" || dmg >= 18 ? 22 : 15;
+      defender.totalStateFrames = defender.stateFrames;
+      defender.vx = attacker.facing * (dmg >= 16 ? 7.8 : 5.2);
+      if (move.action_id === "uppercut_punch" || dmg >= 20) defender.vy = -7.5;
+
+      match.hitstopFrames = dmg >= 16 ? 6 : 4;
+      match.shakeFrames = dmg >= 15 ? 9 : 4;
+
+      const hitX = (attacker.x + defender.x) * 0.5;
+      const hitY = defender.y - (defender.stance === "crouch" ? 42 : 68);
+      spawnParticles(hitX, hitY, attacker.palette.primary, dmg >= 15 ? 20 : 12);
+      spawnFloatText(defender.x, defender.y - 118, `${tag}-${dmg}`, tag ? "#ffb830" : "#ffffff");
+
+      if (defender.hp <= 0) triggerKO(attacker);
+    }
+
+    function triggerKO(winner) {
+      match.koBannerTimer = 150;
+      if (winner.id === "p1") {
+        match.p1Wins += 1;
+        match.koText = "K.O.! 玩家 P1 获胜!";
+      } else {
+        match.p2Wins += 1;
+        match.koText = "K.O.! GBS 量子宗师获胜!";
+      }
+      match.shakeFrames = 16;
+      sfx.tone(520, 180, 0.35, "sawtooth", 0.08);
+    }
+
+    function resetRound(resetScores = false) {
+      if (resetScores) {
+        match.round = 1;
+        match.p1Wins = 0;
+        match.p2Wins = 0;
+      } else {
+        match.round += 1;
+      }
+      match.timer = 99;
+      match.timerAccumMs = 0;
+      match.koBannerTimer = 0;
+      match.projectiles = [];
+      match.particles = [];
+      match.floatTexts = [];
+      p1 = createFighter("p1", app.mode === "gbs_vs_gbs" ? "P1 量子光路武者" : "武者 · 凯 K-ZERO", 290, 1, p1.palette);
+      p2 = createFighter("p2", "量子宗师 · 九章 JZ-IV", 830, -1, p2.palette);
+    }
+
+    function updateFighterPhysics(f, opp, isHumanControlled) {
+      f.ribbonPhase += 0.14;
+      if (f.trailHp > f.hp) f.trailHp = Math.max(f.hp, f.trailHp - 0.45);
+      if (f.comboTimer > 0) {
+        f.comboTimer--;
+        if (f.comboTimer === 0) f.comboCount = 0;
+      }
+      if (f.guardFlash > 0) f.guardFlash--;
+      if (f.overloadSparks > 0) f.overloadSparks--;
+
+      if (isHumanControlled && ["idle", "move", "guard"].includes(f.state) && match.koBannerTimer === 0) {
+        const { rawX, relForward, stanceY } = getHumanDirection();
+        if (stanceY === "jump" && f.y >= GROUND_Y - 2) {
+          f.vy = -14.8;
+          f.stance = "jump";
+          f.state = "move";
+        } else if (f.y >= GROUND_Y - 2) {
+          f.stance = stanceY;
+        }
+
+        if (keys["l"]) {
+          f.state = "guard";
+          f.vx = 0;
+        } else if (f.stance === "crouch" && f.y >= GROUND_Y - 2) {
+          f.vx = 0;
+          if (f.state === "guard") f.state = "idle";
+        } else if (rawX !== 0) {
+          f.vx = rawX * (relForward > 0 ? 4.6 : 3.8);
+          f.state = "move";
+        } else if (f.y >= GROUND_Y - 2) {
+          f.vx = 0;
+          f.state = "idle";
+        }
+      }
+
+      if (f.stateFrames > 0) {
+        f.stateFrames--;
+        if (f.state === "attack") processActiveAttack(f, opp);
+        if (f.stateFrames === 0 && f.state !== "ko") {
+          f.state = "idle";
+          f.currentMove = null;
+          if (f.y >= GROUND_Y - 2) f.stance = "stand";
+        }
+      }
+
+      f.x += f.vx;
+      f.y += f.vy;
+
+      if (f.y < GROUND_Y) {
+        f.vy += GRAVITY;
+        f.stance = "jump";
+      } else {
+        f.y = GROUND_Y;
+        f.vy = 0;
+        if (f.stance === "jump") f.stance = "stand";
+        if (!isHumanControlled || f.state !== "move") {
+          f.vx *= 0.76;
+          if (Math.abs(f.vx) < 0.15) f.vx = 0;
+        }
+      }
+
+      f.x = Math.max(STAGE_LEFT, Math.min(STAGE_RIGHT, f.x));
+    }
+
+    function resolveFighterCollisionAndFacing() {
+      const minSep = 54;
+      const dx = p2.x - p1.x;
+      if (Math.abs(dx) < minSep && Math.abs(p1.y - p2.y) < 65) {
+        const push = (minSep - Math.abs(dx)) * 0.5;
+        if (dx >= 0) {
+          p1.x = Math.max(STAGE_LEFT, p1.x - push);
+          p2.x = Math.min(STAGE_RIGHT, p2.x + push);
+        } else {
+          p1.x = Math.min(STAGE_RIGHT, p1.x + push);
+          p2.x = Math.max(STAGE_LEFT, p2.x - push);
+        }
+      }
+      if (p1.state !== "attack" && p1.y >= GROUND_Y - 2) p1.facing = p2.x >= p1.x ? 1 : -1;
+      if (p2.state !== "attack" && p2.y >= GROUND_Y - 2) p2.facing = p1.x <= p2.x ? -1 : 1;
+    }
+
+    function updateProjectilesAndFX() {
+      for (let i = match.projectiles.length - 1; i >= 0; i--) {
+        const pr = match.projectiles[i];
+        pr.x += pr.vx;
+        pr.y += pr.vy;
+        if (pr.y > GROUND_Y - 18) {
+          pr.y = GROUND_Y - 18;
+          pr.vy = 0;
+        }
+        pr.life--;
+
+        let cancelled = false;
+        for (let j = i - 1; j >= 0; j--) {
+          const other = match.projectiles[j];
+          if (other.owner !== pr.owner && Math.hypot(pr.x - other.x, pr.y - other.y) < pr.radius + other.radius) {
+            spawnParticles((pr.x + other.x) * 0.5, (pr.y + other.y) * 0.5, "#ffffff", 18);
+            spawnFloatText((pr.x + other.x) * 0.5, pr.y - 24, "波包干涉湮灭!", "#e2e8f0");
+            match.projectiles.splice(i, 1);
+            match.projectiles.splice(j, 1);
+            i--;
+            cancelled = true;
+            break;
+          }
+        }
+        if (cancelled) continue;
+
+        const target = pr.owner === "p1" ? p2 : p1;
+        const attacker = pr.owner === "p1" ? p1 : p2;
+        const targetCenterY = target.y - (target.stance === "crouch" ? 36 : 64);
+
+        if (Math.abs(pr.x - target.x) < pr.radius + 26 && Math.abs(pr.y - targetCenterY) < pr.radius + 42) {
+          applyHitToDefender(attacker, target, {
+            action_id: "vacuum_wave", name_zh: pr.name, hit_level: "mid", damage: pr.damage,
+          });
+          match.projectiles.splice(i, 1);
+          continue;
+        }
+        if (pr.life <= 0 || pr.x < 0 || pr.x > arenaCanvas.width) {
+          match.projectiles.splice(i, 1);
+        }
+      }
+
+      for (let i = match.particles.length - 1; i >= 0; i--) {
+        const pt = match.particles[i];
+        pt.x += pt.vx;
+        pt.y += pt.vy;
+        pt.vy += 0.18;
+        pt.life--;
+        if (pt.life <= 0) match.particles.splice(i, 1);
+      }
+
+      for (let i = match.floatTexts.length - 1; i >= 0; i--) {
+        const ft = match.floatTexts[i];
+        ft.y -= 0.85;
+        ft.life--;
+        if (ft.life <= 0) match.floatTexts.splice(i, 1);
+      }
+    }
+
+    // Canvas Rendering
+    function renderArena(nowMs) {
+      const ctx = arenaCtx;
+      const W = arenaCanvas.width;
+      const H = arenaCanvas.height;
+
+      ctx.save();
+      if (match.shakeFrames > 0) {
+        const mag = match.shakeFrames * 0.7;
+        ctx.translate((Math.random() - 0.5) * mag * 2, (Math.random() - 0.5) * mag * 2);
+      }
+
+      const sky = ctx.createLinearGradient(0, 0, 0, GROUND_Y);
+      sky.addColorStop(0, "#050814");
+      sky.addColorStop(0.55, "#0b142b");
+      sky.addColorStop(1, "#132142");
+      ctx.fillStyle = sky;
+      ctx.fillRect(0, 0, W, H);
+
+      ctx.strokeStyle = "rgba(37, 244, 238, 0.09)";
+      ctx.lineWidth = 1.5;
+      for (let i = 0; i < 5; i++) {
+        ctx.beginPath();
+        ctx.arc(140 + i * 210, 210, 56 + (i % 2) * 18, 0, Math.PI * 2);
+        ctx.stroke();
+      }
+
+      const floorGrad = ctx.createLinearGradient(0, GROUND_Y, 0, H);
+      floorGrad.addColorStop(0, "#152548");
+      floorGrad.addColorStop(1, "#060a15");
+      ctx.fillStyle = floorGrad;
+      ctx.fillRect(0, GROUND_Y, W, H - GROUND_Y);
+
+      ctx.strokeStyle = "rgba(37, 244, 238, 0.28)";
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.moveTo(0, GROUND_Y);
+      ctx.lineTo(W, GROUND_Y);
+      ctx.stroke();
+
+      ctx.strokeStyle = "rgba(94, 168, 255, 0.14)";
+      ctx.lineWidth = 1;
+      for (let gx = -200; gx <= W + 200; gx += 70) {
+        ctx.beginPath();
+        ctx.moveTo(W * 0.5 + (gx - W * 0.5) * 0.55, GROUND_Y);
+        ctx.lineTo(gx, H);
+        ctx.stroke();
+      }
+
+      if (match.beamFlashFrames > 0) {
+        [p1, p2].forEach((f) => {
+          if (f.state === "attack" && f.currentMove?.hit_level === "beam") {
+            const bx = f.x + f.facing * 35;
+            const by = f.y - 48;
+            const endX = f.facing > 0 ? W : 0;
+            ctx.save();
+            ctx.strokeStyle = f.palette.primary;
+            ctx.shadowColor = f.palette.primary;
+            ctx.shadowBlur = 28;
+            ctx.lineWidth = 26 * (match.beamFlashFrames / 18);
+            ctx.beginPath();
+            ctx.moveTo(bx, by);
+            ctx.lineTo(endX, by);
+            ctx.stroke();
+            ctx.strokeStyle = "#ffffff";
+            ctx.lineWidth = 10 * (match.beamFlashFrames / 18);
+            ctx.beginPath();
+            ctx.moveTo(bx, by);
+            ctx.lineTo(endX, by);
+            ctx.stroke();
+            ctx.restore();
+          }
+        });
+      }
+
+      drawFighter(ctx, p1, nowMs);
+      drawFighter(ctx, p2, nowMs);
+
+      for (const pr of match.projectiles) {
+        ctx.save();
+        ctx.translate(pr.x, pr.y);
+        ctx.rotate(nowMs * 0.012);
+        ctx.shadowColor = pr.color;
+        ctx.shadowBlur = 18;
+        ctx.fillStyle = pr.color;
+        ctx.beginPath();
+        ctx.ellipse(0, 0, pr.radius * 1.45, pr.radius * 0.62, 0, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.fillStyle = "#ffffff";
+        ctx.beginPath();
+        ctx.ellipse(0, 0, pr.radius * 0.8, pr.radius * 0.3, 0, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
+      }
+
+      for (const pt of match.particles) {
+        ctx.globalAlpha = Math.max(0, pt.life / pt.maxLife);
+        ctx.fillStyle = pt.color;
+        ctx.fillRect(pt.x - pt.size * 0.5, pt.y - pt.size * 0.5, pt.size, pt.size);
+      }
+      ctx.globalAlpha = 1;
+
+      for (const ft of match.floatTexts) {
+        ctx.save();
+        ctx.globalAlpha = Math.min(1, ft.life / 18);
+        ctx.font = "bold 16px 'Segoe UI', 'Microsoft YaHei', sans-serif";
+        ctx.textAlign = "center";
+        ctx.fillStyle = "#000";
+        ctx.fillText(ft.text, ft.x + 1.5, ft.y + 1.5);
+        ctx.fillStyle = ft.color;
+        ctx.fillText(ft.text, ft.x, ft.y);
+        ctx.restore();
+      }
+
+      drawHUD(ctx, W, H);
+      ctx.restore();
+    }
+
+    function drawFighter(ctx, f, nowMs) {
+      ctx.save();
+      const shadowScale = Math.max(0.4, 1 - (GROUND_Y - f.y) / 220);
+      ctx.fillStyle = "rgba(0, 0, 0, 0.45)";
+      ctx.beginPath();
+      ctx.ellipse(f.x, GROUND_Y + 4, 32 * shadowScale, 8 * shadowScale, 0, 0, Math.PI * 2);
+      ctx.fill();
+
+      ctx.translate(f.x, f.y);
+      ctx.scale(f.facing, 1);
+
+      const isCrouch = f.stance === "crouch" && f.y >= GROUND_Y - 2;
+      const isHit = f.state === "hitstun";
+      const isOverload = f.state === "overload";
+      const isKO = f.state === "ko";
+      const moveId = f.currentMove ? f.currentMove.action_id : "";
+
+      if (f.id === "p2" || app.mode === "gbs_vs_gbs") {
+        ctx.strokeStyle = f.palette.primary;
+        ctx.globalAlpha = 0.35 + 0.15 * Math.sin(nowMs * 0.008);
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.ellipse(0, 0, 34, 8, 0, 0, Math.PI * 2);
+        ctx.stroke();
+        ctx.globalAlpha = 1;
+      }
+
+      if (isKO) {
+        ctx.rotate(-Math.PI * 0.46);
+        ctx.translate(0, -18);
+      }
+
+      const hipY = isCrouch ? -34 : -54;
+      const shoulderY = isCrouch ? -64 : -92;
+      const headY = isCrouch ? -80 : -110;
+      const leanX = f.state === "attack" ? 10 : (isHit ? -10 : 0);
+
+      ctx.shadowColor = isOverload ? "#ff495c" : f.palette.primary;
+      ctx.shadowBlur = isOverload ? 20 : 10;
+
+      ctx.strokeStyle = f.palette.primary;
+      ctx.lineWidth = 4;
+      ctx.lineCap = "round";
+      ctx.beginPath();
+      ctx.moveTo(leanX - 6, headY - 3);
+      ctx.quadraticCurveTo(
+        leanX - 26, headY - 8 + Math.sin(f.ribbonPhase) * 7,
+        leanX - 42, headY + 4 + Math.cos(f.ribbonPhase) * 8
+      );
+      ctx.stroke();
+
+      ctx.strokeStyle = f.palette.cloth;
+      ctx.lineWidth = 9;
+      ctx.beginPath();
+      ctx.moveTo(leanX - 4, hipY);
+      ctx.lineTo(-18, isCrouch ? -14 : -24);
+      ctx.lineTo(-22, 0);
+      ctx.stroke();
+
+      const isKicking =
+        f.state === "attack" &&
+        ["mid_kick", "fadeaway_kick", "flying_kick", "low_sweep", "ex_combo_rush"].includes(moveId);
+      ctx.strokeStyle = isKicking ? f.palette.primary : f.palette.cloth;
+      ctx.beginPath();
+      ctx.moveTo(leanX + 4, hipY);
+      if (isKicking) {
+        const kickY = moveId === "low_sweep" ? -8 : hipY - 8;
+        const kickX = moveId === "low_sweep" ? 64 : 68;
+        ctx.lineTo(30, kickY);
+        ctx.lineTo(kickX, kickY);
+      } else {
+        ctx.lineTo(18, isCrouch ? -14 : -24);
+        ctx.lineTo(20, 0);
+      }
+      ctx.stroke();
+
+      if (isKicking) {
+        ctx.strokeStyle = f.palette.primary;
+        ctx.lineWidth = 4;
+        ctx.beginPath();
+        ctx.arc(leanX + 16, hipY, 56, -0.45, 0.45);
+        ctx.stroke();
+      }
+
+      ctx.strokeStyle = isHit ? "#ffffff" : f.palette.secondary;
+      ctx.lineWidth = 15;
+      ctx.beginPath();
+      ctx.moveTo(leanX * 0.4, hipY);
+      ctx.lineTo(leanX, shoulderY);
+      ctx.stroke();
+
+      ctx.fillStyle = f.palette.primary;
+      ctx.beginPath();
+      ctx.arc(leanX * 0.8 + 3, (hipY + shoulderY) * 0.5, 4.5, 0, Math.PI * 2);
+      ctx.fill();
+
+      ctx.fillStyle = isHit ? "#ffd6df" : "#f8fafc";
+      ctx.beginPath();
+      ctx.arc(leanX + 2, headY, 12, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.fillStyle = f.palette.primary;
+      ctx.fillRect(leanX + 3, headY - 4, 10, 4);
+
+      const isPunching =
+        f.state === "attack" &&
+        [
+          "jab_punch", "rush_punch", "uppercut_punch", "jump_overhead_punch",
+          "forward_attack", "ex_combo_rush", "phantom_dash_slash", "energy_palm_fallback",
+        ].includes(moveId);
+
+      ctx.strokeStyle = isPunching ? f.palette.primary : f.palette.cloth;
+      ctx.lineWidth = 8;
+      ctx.beginPath();
+      ctx.moveTo(leanX, shoulderY + 4);
+      if (isPunching) {
+        if (moveId === "uppercut_punch") {
+          ctx.lineTo(leanX + 24, shoulderY - 12);
+          ctx.lineTo(leanX + 32, shoulderY - 48);
+        } else {
+          ctx.lineTo(leanX + 30, shoulderY + 2);
+          ctx.lineTo(leanX + 64, shoulderY + 1);
+        }
+      } else {
+        ctx.lineTo(leanX + 18, shoulderY + 16);
+        ctx.lineTo(leanX + 26, shoulderY + 4);
+      }
+      ctx.stroke();
+
+      if (isPunching) {
+        const fx = moveId === "uppercut_punch" ? leanX + 32 : leanX + 66;
+        const fy = moveId === "uppercut_punch" ? shoulderY - 48 : shoulderY + 1;
+        ctx.fillStyle = "#ffffff";
+        ctx.beginPath();
+        ctx.arc(fx, fy, 8, 0, Math.PI * 2);
+        ctx.fill();
+      }
+
+      if (f.state === "guard" || f.guardFlash > 0) {
+        ctx.save();
+        ctx.strokeStyle = "#2ee59d";
+        ctx.fillStyle = "rgba(46, 229, 157, 0.14)";
+        ctx.lineWidth = 2.5;
+        ctx.beginPath();
+        ctx.arc(16, hipY - 12, 46, -Math.PI * 0.45, Math.PI * 0.45);
+        ctx.stroke();
+        ctx.fill();
+        ctx.restore();
+      }
+
+      if (isOverload || f.overloadSparks > 0) {
+        ctx.strokeStyle = "#ff495c";
+        ctx.lineWidth = 2;
+        for (let a = 0; a < 4; a++) {
+          const sy = -20 - a * 24;
+          ctx.beginPath();
+          ctx.moveTo(-24, sy);
+          ctx.lineTo(-6 + (Math.random() - 0.5) * 16, sy - 10);
+          ctx.lineTo(14 + (Math.random() - 0.5) * 16, sy + 6);
+          ctx.lineTo(28, sy - 6);
+          ctx.stroke();
+        }
+      }
+      ctx.restore();
+    }
+
+    function drawHUD(ctx, W, H) {
+      const barW = 415, barH = 22, topY = 20;
+
+      ctx.fillStyle = "rgba(8, 13, 26, 0.85)";
+      ctx.strokeStyle = "rgba(37, 244, 238, 0.5)";
+      ctx.lineWidth = 2;
+      ctx.fillRect(45, topY, barW, barH);
+      ctx.strokeRect(45, topY, barW, barH);
+
+      const p1TrailW = (p1.trailHp / 100) * barW;
+      const p1HpW = (p1.hp / 100) * barW;
+      ctx.fillStyle = "#ef4444";
+      ctx.fillRect(45 + (barW - p1TrailW), topY + 2, p1TrailW, barH - 4);
+      const p1Grad = ctx.createLinearGradient(45, 0, 45 + barW, 0);
+      p1Grad.addColorStop(0, "#1b76ff");
+      p1Grad.addColorStop(1, "#25f4ee");
+      ctx.fillStyle = p1Grad;
+      ctx.fillRect(45 + (barW - p1HpW), topY + 2, p1HpW, barH - 4);
+
+      const p2X = W - 45 - barW;
+      ctx.fillStyle = "rgba(8, 13, 26, 0.85)";
+      ctx.strokeStyle = "rgba(255, 59, 141, 0.5)";
+      ctx.fillRect(p2X, topY, barW, barH);
+      ctx.strokeRect(p2X, topY, barW, barH);
+
+      const p2TrailW = (p2.trailHp / 100) * barW;
+      const p2HpW = (p2.hp / 100) * barW;
+      ctx.fillStyle = "#ef4444";
+      ctx.fillRect(p2X, topY + 2, p2TrailW, barH - 4);
+      const p2Grad = ctx.createLinearGradient(p2X, 0, p2X + barW, 0);
+      p2Grad.addColorStop(0, "#ff3b8d");
+      p2Grad.addColorStop(1, "#a96eff");
+      ctx.fillStyle = p2Grad;
+      ctx.fillRect(p2X, topY + 2, p2HpW, barH - 4);
+
+      ctx.font = "bold 13px 'Segoe UI', 'Microsoft YaHei', sans-serif";
+      ctx.fillStyle = "#e2e8f0";
+      ctx.textAlign = "left";
+      ctx.fillText(`${p1.name}   ${"★".repeat(match.p1Wins)}`, 46, topY + 39);
+      ctx.textAlign = "right";
+      ctx.fillText(`${"★".repeat(match.p2Wins)}   ${p2.name}`, W - 46, topY + 39);
+
+      ctx.fillStyle = "#0b1326";
+      ctx.strokeStyle = "rgba(255, 184, 48, 0.65)";
+      ctx.beginPath();
+      ctx.roundRect(W * 0.5 - 38, 12, 76, 44, 8);
+      ctx.fill();
+      ctx.stroke();
+
+      ctx.font = "900 26px 'Cascadia Mono', Consolas, monospace";
+      ctx.fillStyle = match.timer <= 15 ? "#ff495c" : "#ffb830";
+      ctx.textAlign = "center";
+      ctx.fillText(String(match.timer).padStart(2, "0"), W * 0.5, 43);
+
+      const eW = 250, eH = 12, eY = H - 26;
+      ctx.fillStyle = "rgba(7, 11, 22, 0.85)";
+      ctx.strokeStyle = "rgba(37, 244, 238, 0.45)";
+      ctx.lineWidth = 1.5;
+      ctx.fillRect(45, eY, eW, eH);
+      ctx.strokeRect(45, eY, eW, eH);
+      ctx.fillStyle = p1.energy >= 20 ? "#25f4ee" : "#3b82f6";
+      ctx.fillRect(46, eY + 1, ((eW - 2) * p1.energy) / 100, eH - 2);
+      ctx.font = "bold 11px 'Cascadia Mono', monospace";
+      ctx.fillStyle = "#bae6fd";
+      ctx.textAlign = "left";
+      ctx.fillText(`PHOTON ENERGY ${Math.round(p1.energy)}%`, 46, eY - 5);
+
+      const e2X = W - 45 - eW;
+      ctx.fillStyle = "rgba(7, 11, 22, 0.85)";
+      ctx.strokeStyle = "rgba(255, 59, 141, 0.45)";
+      ctx.fillRect(e2X, eY, eW, eH);
+      ctx.strokeRect(e2X, eY, eW, eH);
+      ctx.fillStyle = p2.energy >= 20 ? "#ff3b8d" : "#a96eff";
+      const p2Fill = ((eW - 2) * p2.energy) / 100;
+      ctx.fillRect(e2X + eW - 1 - p2Fill, eY + 1, p2Fill, eH - 2);
+      ctx.fillStyle = "#fbcfe8";
+      ctx.textAlign = "right";
+      ctx.fillText(`GBS PHOTON ENERGY ${Math.round(p2.energy)}%`, W - 46, eY - 5);
+
+      if (p1.comboCount >= 2) {
+        ctx.font = "900 22px 'Segoe UI', sans-serif";
+        ctx.fillStyle = "#25f4ee";
+        ctx.textAlign = "left";
+        ctx.fillText(`${p1.comboCount} HIT COMBO!`, 52, 108);
+      }
+      if (p2.comboCount >= 2) {
+        ctx.font = "900 22px 'Segoe UI', sans-serif";
+        ctx.fillStyle = "#ff3b8d";
+        ctx.textAlign = "right";
+        ctx.fillText(`${p2.comboCount} HIT COMBO!`, W - 52, 108);
+      }
+
+      if (match.koBannerTimer > 0) {
+        ctx.fillStyle = "rgba(5, 8, 18, 0.65)";
+        ctx.fillRect(0, H * 0.5 - 48, W, 96);
+        ctx.font = "900 36px 'Segoe UI', 'Microsoft YaHei', sans-serif";
+        ctx.fillStyle = "#ffb830";
+        ctx.textAlign = "center";
+        ctx.fillText(match.koText, W * 0.5, H * 0.5 + 12);
+      } else if (app.paused) {
+        ctx.fillStyle = "rgba(5, 8, 18, 0.55)";
+        ctx.fillRect(0, H * 0.5 - 36, W, 72);
+        ctx.font = "bold 26px 'Segoe UI', 'Microsoft YaHei', sans-serif";
+        ctx.fillStyle = "#25f4ee";
+        ctx.textAlign = "center";
+        ctx.fillText("已暂停 · 可调节右侧量子光路或点击【单次脉冲触发】实验", W * 0.5, H * 0.5 + 9);
+      }
+    }
+
+    function renderOpticsSchematic() {
+      const ctx = opticsCtx;
+      const W = opticsCanvas.width;
+      const H = opticsCanvas.height;
+      const target = app.inspectTarget;
+      const stats = app.bench[target];
+
+      ctx.fillStyle = "#060a14";
+      ctx.fillRect(0, 0, W, H);
+      if (!stats) return;
+
+      const cfg = stats.config;
+      const clickProbs = stats.detector_click_probs;
+      const bunching = stats.port_bunching;
+      const anim = app.pulseAnim[target];
+      const latestClicks = anim.clicks || [0, 0, 0, 0, 0, 0, 0, 0];
+
+      const wireY = [52, 120, 188, 256];
+      const srcX = 115;
+      const layerX = [255, 365, 475, 585];
+      const splitX = 720;
+      const detX = 875;
+
+      ctx.font = "bold 11.5px 'Segoe UI', 'Microsoft YaHei', sans-serif";
+      ctx.fillStyle = "#7c91ba";
+      ctx.textAlign = "center";
+      ctx.fillText("① 连续变量压缩真空源 S(r,φ)|0⟩", srcX, 20);
+      ctx.fillText("② 四模分束器干涉网络 U(4) (Clements Mesh)", 420, 20);
+      ctx.fillText("③ 四个 50:50 一分为二分束器", splitX, 20);
+      ctx.fillText("④ 八路单光子阈值探测器 → 角色动作", 980, 20);
+
+      for (let m = 0; m < 4; m++) {
+        ctx.strokeStyle = "rgba(94, 168, 255, 0.32)";
+        ctx.lineWidth = 2.2;
+        ctx.beginPath();
+        ctx.moveTo(srcX + 46, wireY[m]);
+        ctx.lineTo(splitX, wireY[m]);
+        ctx.stroke();
+      }
+
+      const bsSpecs = [
+        { idx: 0, a: 0, b: 1, x: layerX[0], name: "BS₁" },
+        { idx: 1, a: 2, b: 3, x: layerX[0], name: "BS₂" },
+        { idx: 2, a: 1, b: 2, x: layerX[1], name: "BS₃" },
+        { idx: 3, a: 0, b: 1, x: layerX[2], name: "BS₄" },
+        { idx: 4, a: 2, b: 3, x: layerX[2], name: "BS₅" },
+        { idx: 5, a: 1, b: 2, x: layerX[3], name: "BS₆" },
+      ];
+
+      for (const bs of bsSpecs) {
+        const ya = wireY[bs.a], yb = wireY[bs.b], ym = (ya + yb) * 0.5;
+        const refl = Math.sin(cfg.bs_theta[bs.idx]) ** 2;
+
+        ctx.strokeStyle = `rgba(37, 244, 238, ${0.22 + refl * 0.65})`;
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.moveTo(bs.x - 28, ya);
+        ctx.lineTo(bs.x, ym);
+        ctx.lineTo(bs.x + 28, ya);
+        ctx.moveTo(bs.x - 28, yb);
+        ctx.lineTo(bs.x, ym);
+        ctx.lineTo(bs.x + 28, yb);
+        ctx.stroke();
+
+        ctx.fillStyle = "#0f1a33";
+        ctx.strokeStyle = refl > 0.05 ? "#25f4ee" : "#3a4d78";
+        ctx.lineWidth = 1.6;
+        ctx.fillRect(bs.x - 16, ym - 12, 32, 24);
+        ctx.strokeRect(bs.x - 16, ym - 12, 32, 24);
+
+        ctx.beginPath();
+        ctx.moveTo(bs.x - 16, ym + 12);
+        ctx.lineTo(bs.x + 16, ym - 12);
+        ctx.stroke();
+
+        ctx.font = "bold 10px 'Cascadia Mono', monospace";
+        ctx.fillStyle = "#cbd5e1";
+        ctx.textAlign = "center";
+        ctx.fillText(`${bs.name} ${Math.round(refl * 100)}%`, bs.x, ym + 25);
+      }
+
+      for (let m = 0; m < 4; m++) {
+        const y = wireY[m];
+        const r = cfg.squeezing_r[m];
+        const phi = cfg.squeezing_phi[m];
+
+        ctx.fillStyle = "#0d162c";
+        ctx.strokeStyle = r > 0.85 ? "#ffb830" : "#25f4ee";
+        ctx.lineWidth = 1.6;
+        ctx.beginPath();
+        ctx.roundRect(18, y - 22, 142, 44, 8);
+        ctx.fill();
+        ctx.stroke();
+
+        ctx.save();
+        ctx.translate(44, y);
+        ctx.rotate(phi * 0.5);
+        const major = Math.min(20, 8 * Math.exp(r * 0.72));
+        const minor = Math.max(2.6, 8 * Math.exp(-r * 0.72));
+        ctx.fillStyle = "rgba(37, 244, 238, 0.28)";
+        ctx.strokeStyle = "#25f4ee";
+        ctx.lineWidth = 1.4;
+        ctx.beginPath();
+        ctx.ellipse(0, 0, major, minor, 0, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.stroke();
+        ctx.restore();
+
+        ctx.textAlign = "left";
+        ctx.font = "bold 11.5px 'Cascadia Mono', monospace";
+        ctx.fillStyle = "#e2e8f0";
+        ctx.fillText(`模${m + 1}: r=${r.toFixed(2)}`, 70, y - 4);
+        ctx.font = "10.5px 'Cascadia Mono', monospace";
+        ctx.fillStyle = "#8e9ec2";
+        ctx.fillText(`⟨n⟩=${(Math.sinh(r) ** 2).toFixed(2)}`, 70, y + 13);
+      }
+
+      const portLabels = [
+        ["D1-1 前进攻击", "D1-2 出拳"],
+        ["D2-1 后退防守", "D2-2 出腿"],
+        ["D3-1 上跳", "D3-2 防守"],
+        ["D4-1 下蹲", "D4-2 角色特殊技能"],
+      ];
+
+      for (let k = 0; k < 4; k++) {
+        const y = wireY[k], yTop = y - 16, yBot = y + 16;
+        const click1 = latestClicks[k] === 1;
+        const click2 = latestClicks[k + 4] === 1;
+        const bothClicked = click1 && click2 && anim.t < 0.95;
+
+        ctx.strokeStyle = click1 ? "#25f4ee" : "rgba(94, 168, 255, 0.35)";
+        ctx.lineWidth = click1 ? 2.6 : 1.6;
+        ctx.beginPath();
+        ctx.moveTo(splitX, y);
+        ctx.lineTo(splitX + 45, yTop);
+        ctx.lineTo(detX, yTop);
+        ctx.stroke();
+
+        ctx.strokeStyle = click2 ? "#ff3b8d" : "rgba(94, 168, 255, 0.35)";
+        ctx.lineWidth = click2 ? 2.6 : 1.6;
+        ctx.beginPath();
+        ctx.moveTo(splitX, y);
+        ctx.lineTo(splitX + 45, yBot);
+        ctx.lineTo(detX, yBot);
+        ctx.stroke();
+
+        ctx.fillStyle = bothClicked ? "#ffb830" : "#13203d";
+        ctx.strokeStyle = bothClicked ? "#ffffff" : "#5ea8ff";
+        ctx.lineWidth = 1.6;
+        ctx.beginPath();
+        ctx.arc(splitX, y, 11, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.stroke();
+
+        ctx.font = "bold 9px 'Cascadia Mono', monospace";
+        ctx.fillStyle = bothClicked ? "#000" : "#dce7ff";
+        ctx.textAlign = "center";
+        ctx.fillText("1:2", splitX, y + 3);
+
+        const bInfo = bunching[k];
+        ctx.font = "10px 'Cascadia Mono', monospace";
+        ctx.fillStyle = bothClicked ? "#ffb830" : "#8e9ec2";
+        ctx.textAlign = "left";
+        ctx.fillText(
+          `端${k + 1} 双响:${(bInfo.coincidence_prob * 100).toFixed(1)}% (g²=${bInfo.bunching_ratio.toFixed(1)})`,
+          splitX + 48, y + 3
+        );
+
+        drawDetectorPill(ctx, detX, yTop, portLabels[k][0], clickProbs[k], click1 && anim.t < 0.92, "#25f4ee");
+        drawDetectorPill(ctx, detX, yBot, portLabels[k][1], clickProbs[k + 4], click2 && anim.t < 0.92, "#ff3b8d");
+
+        if (bothClicked) {
+          ctx.strokeStyle = "#ffb830";
+          ctx.lineWidth = 2.4;
+          ctx.beginPath();
+          ctx.moveTo(detX + 224, yTop);
+          ctx.lineTo(detX + 234, yTop);
+          ctx.lineTo(detX + 234, yBot);
+          ctx.lineTo(detX + 224, yBot);
+          ctx.stroke();
+        }
+      }
+
+      if (anim.t < 1.0) {
+        const px = (srcX + 48) + anim.t * (detX - srcX - 48);
+        for (let m = 0; m < 4; m++) {
+          if (cfg.squeezing_r[m] < 0.05) continue;
+          const py = wireY[m];
+          ctx.save();
+          ctx.fillStyle = target === "p1" ? "#25f4ee" : "#ff3b8d";
+          ctx.shadowColor = ctx.fillStyle;
+          ctx.shadowBlur = 14;
+          if (px < splitX) {
+            ctx.beginPath();
+            ctx.arc(px, py, 5.5, 0, Math.PI * 2);
+            ctx.fill();
+          } else {
+            if (latestClicks[m]) {
+              ctx.beginPath();
+              ctx.arc(px, py - 16, 5, 0, Math.PI * 2);
+              ctx.fill();
+            }
+            if (latestClicks[m + 4]) {
+              ctx.beginPath();
+              ctx.arc(px, py + 16, 5, 0, Math.PI * 2);
+              ctx.fill();
+            }
+          }
+          ctx.restore();
+        }
+        anim.t = Math.min(1.0, anim.t + 0.048);
+      }
+    }
+
+    function drawDetectorPill(ctx, x, y, label, prob, fired, accentColor) {
+      const w = 220, h = 25;
+      ctx.save();
+      if (fired) {
+        ctx.shadowColor = accentColor;
+        ctx.shadowBlur = 14;
+        ctx.fillStyle = accentColor === "#25f4ee" ? "rgba(37, 244, 238, 0.28)" : "rgba(255, 59, 141, 0.30)";
+        ctx.strokeStyle = accentColor;
+        ctx.lineWidth = 2;
+      } else {
+        ctx.fillStyle = "#0c1428";
+        ctx.strokeStyle = "rgba(94, 168, 255, 0.25)";
+        ctx.lineWidth = 1.2;
+      }
+      ctx.beginPath();
+      ctx.roundRect(x, y - h * 0.5, w, h, 6);
+      ctx.fill();
+      ctx.stroke();
+
+      ctx.fillStyle = fired ? "#ffffff" : "#2c3c63";
+      ctx.beginPath();
+      ctx.arc(x + 12, y, 4.5, 0, Math.PI * 2);
+      ctx.fill();
+
+      ctx.font = "bold 11.5px 'Segoe UI', 'Microsoft YaHei', sans-serif";
+      ctx.fillStyle = fired ? "#ffffff" : "#cbd5e1";
+      ctx.textAlign = "left";
+      ctx.fillText(label, x + 23, y + 4);
+
+      ctx.font = "11px 'Cascadia Mono', monospace";
+      ctx.fillStyle = fired ? "#ffb830" : "#8e9ec2";
+      ctx.textAlign = "right";
+      ctx.fillText(`${(prob * 100).toFixed(1)}%`, x + w - 8, y + 4);
+      ctx.restore();
+    }
+
+    // UI Controls & Zero-Latency Local Optical Reconfiguration
+    function buildControlsUI() {
+      const presetGrid = document.getElementById("presetGrid");
+      presetGrid.innerHTML = "";
+      Object.values(QUANTUM_PRESETS).forEach((pr) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "preset-btn";
+        btn.dataset.preset = pr.id;
+        const [shortTitle, shortSub] = pr.name.split(" · ");
+        btn.innerHTML = `<span class="p-title">${shortTitle}</span><span class="p-sub">${shortSub || pr.desc}</span>`;
+        btn.title = pr.desc;
+        presetGrid.appendChild(btn);
+      });
+      presetGrid.onclick = (e) => {
+        const btn = e.target.closest(".preset-btn");
+        if (btn && btn.dataset.preset) applyPreset(app.inspectTarget, btn.dataset.preset);
+      };
+
+      const sqContainer = document.getElementById("squeezingSliders");
+      sqContainer.innerHTML = "";
+      const portHints = ["端1 前/拳", "端2 退/腿", "端3 跳/防", "端4 蹲/必杀"];
+      for (let m = 0; m < 4; m++) {
+        const row = document.createElement("div");
+        row.className = "slider-row";
+        row.innerHTML = `
+          <label title="${portHints[m]}">r${m + 1} (${portHints[m].slice(3)})</label>
+          <input type="range" min="0" max="1.45" step="0.02" id="slider_r_${m}" />
+          <span class="slider-val" id="val_r_${m}">0.60</span>
+        `;
+        sqContainer.appendChild(row);
+        row.querySelector("input").addEventListener("input", onOpticalSliderChange);
+      }
+
+      const bsContainer = document.getElementById("bsSliders");
+      bsContainer.innerHTML = "";
+      for (let b = 0; b < 6; b++) {
+        const [wa, wb] = CLEMENTS_PAIRS[b];
+        const row = document.createElement("div");
+        row.className = "slider-row";
+        row.innerHTML = `
+          <label title="连接模 ${wa + 1} 与模 ${wb + 1}">BS${b + 1}(${wa + 1}-${wb + 1})</label>
+          <input type="range" min="0" max="1.5708" step="0.03" id="slider_bs_${b}" />
+          <span class="slider-val" id="val_bs_${b}">0.50</span>
+        `;
+        bsContainer.appendChild(row);
+        row.querySelector("input").addEventListener("input", onOpticalSliderChange);
+      }
+
+      const phiRow = document.createElement("div");
+      phiRow.className = "slider-row";
+      phiRow.innerHTML = `
+        <label title="模3相对压缩相位 φ₃ (π可构造双模纠缠)">相位 φ₃</label>
+        <input type="range" min="0" max="6.2832" step="0.08" id="slider_phi2" />
+        <span class="slider-val" id="val_phi2">3.14</span>
+      `;
+      bsContainer.appendChild(phiRow);
+      phiRow.querySelector("input").addEventListener("input", onOpticalSliderChange);
+
+      const etaRow = document.createElement("div");
+      etaRow.className = "slider-row";
+      etaRow.innerHTML = `
+        <label title="光路总透射与单光子探测效率 η">效率 η</label>
+        <input type="range" min="0.25" max="1.00" step="0.02" id="slider_eta" />
+        <span class="slider-val" id="val_eta">0.94</span>
+      `;
+      bsContainer.appendChild(etaRow);
+      etaRow.querySelector("input").addEventListener("input", onOpticalSliderChange);
+
+      const detGrid = document.getElementById("manualDetectorsGrid");
+      detGrid.innerHTML = "";
+      DETECTOR_METADATA.forEach((d, idx) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "det-toggle" + (app.manualTestBits[idx] ? " on" : "");
+        btn.innerHTML = `<strong>${d.code}</strong>${d.label}`;
+        btn.addEventListener("click", () => {
+          app.manualTestBits[idx] = app.manualTestBits[idx] ? 0 : 1;
+          btn.classList.toggle("on", Boolean(app.manualTestBits[idx]));
+          updateManualDecoderDisplay();
+        });
+        detGrid.appendChild(btn);
+      });
+      updateManualDecoderDisplay();
+    }
+
+    function updateManualDecoderDisplay() {
+      const mask = app.manualTestBits.reduce((acc, b, idx) => acc | ((b ? 1 : 0) << idx), 0);
+      const decoded = ACTION_TABLE[mask];
+      const box = document.getElementById("manualDecodedBox");
+      const bitsStr = app.manualTestBits.slice(0, 4).join("") + " | " + app.manualTestBits.slice(4, 8).join("");
+      box.innerHTML = `
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap">
+          <span>样本 <code>[${bitsStr}]</code> → <span class="kof-cmd">${decoded.kof_notation}</span> <strong>${decoded.name_zh}</strong>
+          ${decoded.damage > 0 ? `<span style="color:#ffb830"> (伤害 ${decoded.damage})</span>` : ""}</span>
+          <button type="button" class="btn btn-small" id="fireDecodedTestBtn">▶ 演练此招</button>
+        </div>
+        <div style="color:#8e9ec2;font-size:11px;margin-top:3px">${decoded.quantum_tag}</div>
+      `;
+      document.getElementById("fireDecodedTestBtn").onclick = () => {
+        sfx.ensure();
+        const actor = app.inspectTarget === "p1" ? p1 : p2;
+        const opp = app.inspectTarget === "p1" ? p2 : p1;
+        app.pulseAnim[app.inspectTarget] = { t: 0.0, clicks: [...app.manualTestBits] };
+        executeFighterAction(actor, opp, decoded, true);
+      };
+    }
+
+    function onOpticalSliderChange() {
+      const target = app.inspectTarget;
+      if (target === "p2" && app.adaptiveAi) {
+        app.adaptiveAi = false;
+        document.getElementById("adaptiveAiToggle").checked = false;
+      }
+
+      const dev = target === "p1" ? p1Device : p2Device;
+      const cur = dev.config;
+      const r = [0, 1, 2, 3].map((m) => parseFloat(document.getElementById(`slider_r_${m}`).value));
+      const th = [0, 1, 2, 3, 4, 5].map((b) => parseFloat(document.getElementById(`slider_bs_${b}`).value));
+      const phi = [...cur.squeezing_phi];
+      phi[2] = parseFloat(document.getElementById("slider_phi2").value);
+      const eta = parseFloat(document.getElementById("slider_eta").value);
+
+      r.forEach((v, m) => (document.getElementById(`val_r_${m}`).textContent = v.toFixed(2)));
+      th.forEach((v, b) => (document.getElementById(`val_bs_${b}`).textContent = v.toFixed(2)));
+      document.getElementById("val_phi2").textContent = phi[2].toFixed(2);
+      document.getElementById("val_eta").textContent = eta.toFixed(2);
+
+      app.activePreset[target] = null;
+      highlightActivePreset();
+
+      // Synchronous <0.15ms exact Cholesky-Torontonian recomputation!
+      app.bench[target] = dev.configure({
+        squeezing_r: r,
+        squeezing_phi: phi,
+        bs_theta: th,
+        bs_varphi: cur.bs_varphi,
+        eta,
+      });
+      renderProbabilityPanel(target);
+    }
+
+    function applyPreset(target, presetId) {
+      if (!QUANTUM_PRESETS[presetId]) return;
+      if (target === "p2" && presetId !== "balanced_kof" && app.adaptiveAi) {
+        app.adaptiveAi = false;
+        document.getElementById("adaptiveAiToggle").checked = false;
+      }
+      const dev = target === "p1" ? p1Device : p2Device;
+      const analytics = dev.configure(QUANTUM_PRESETS[presetId].config);
+      app.bench[target] = analytics;
+      app.activePreset[target] = presetId;
+      if (app.inspectTarget === target) {
+        syncSlidersToConfig(analytics.config);
+        renderProbabilityPanel(target);
+        highlightActivePreset();
+        document.getElementById("liveTacticBanner").textContent =
+          `当前光路：${QUANTUM_PRESETS[presetId].name}`;
+      }
+    }
+
+    function syncSlidersToConfig(cfg) {
+      for (let m = 0; m < 4; m++) {
+        document.getElementById(`slider_r_${m}`).value = cfg.squeezing_r[m];
+        document.getElementById(`val_r_${m}`).textContent = cfg.squeezing_r[m].toFixed(2);
+      }
+      for (let b = 0; b < 6; b++) {
+        document.getElementById(`slider_bs_${b}`).value = cfg.bs_theta[b];
+        document.getElementById(`val_bs_${b}`).textContent = cfg.bs_theta[b].toFixed(2);
+      }
+      document.getElementById("slider_phi2").value = cfg.squeezing_phi[2];
+      document.getElementById("val_phi2").textContent = cfg.squeezing_phi[2].toFixed(2);
+      document.getElementById("slider_eta").value = cfg.eta;
+      document.getElementById("val_eta").textContent = cfg.eta.toFixed(2);
+    }
+
+    function highlightActivePreset() {
+      const active = app.activePreset[app.inspectTarget];
+      document.querySelectorAll(".preset-btn").forEach((btn) => {
+        btn.classList.toggle("active", btn.dataset.preset === active);
+      });
+    }
+
+    function renderProbabilityPanel(target) {
+      const stats = app.bench[target];
+      if (!stats) return;
+
+      document.getElementById("meanPhotonBadge").textContent =
+        `⟨N⟩ = ${stats.mean_total_photons.toFixed(2)}`;
+      document.getElementById("editingTargetLabel").textContent =
+        target === "p1" ? "当前调节: P1 玩家光路" : "当前调节: P2 人机光路";
+
+      const order = ["combo", "attack", "special", "guard", "move", "idle", "overload"];
+      document.getElementById("categoryBars").innerHTML = order
+        .map((cat) => {
+          const meta = CATEGORY_META[cat];
+          const pct = (stats.category_probs[cat] || 0) * 100;
+          return `
+            <div class="prob-row">
+              <span style="color:${meta.color};font-weight:600">${meta.label}</span>
+              <div class="prob-track">
+                <div class="prob-fill" style="width:${Math.min(100, pct)}%;background:${meta.color}"></div>
+              </div>
+              <span class="prob-pct">${pct.toFixed(1)}%</span>
+            </div>
+          `;
+        })
+        .join("");
+
+      document.getElementById("topMovesList").innerHTML = stats.top_moves
+        .slice(0, 5)
+        .map(
+          (m) => `
+          <div class="top-move-item">
+            <span><code>${m.kof_notation}</code>${m.name_zh}</span>
+            <strong style="font-family:var(--font-mono);color:#e2e8f0">${(m.prob * 100).toFixed(1)}%</strong>
+          </div>
+        `
+        )
+        .join("");
+    }
+
+    function updateTelemetryUI(target, tacticLabel) {
+      const shot = app.latestShot[target];
+      if (tacticLabel) document.getElementById("liveTacticBanner").textContent = tacticLabel;
+      if (!shot) return;
+
+      const g1 = shot.clicks.slice(0, 4).join(" ");
+      const g2 = shot.clicks.slice(4, 8).join(" ");
+      document.getElementById("latestBitsDisplay").textContent =
+        `${target.toUpperCase()} 探测样本: [${g1} | ${g2}]`;
+      document.querySelector("#latestMoveDisplay .kof-cmd").textContent = shot.kof_notation;
+      document.getElementById("latestMoveName").textContent = shot.name_zh;
+      document.getElementById("latestSampleProb").textContent =
+        `P = ${(shot.sample_prob * 100).toFixed(2)}%`;
+      document.getElementById("latestQuantumTag").textContent = shot.quantum_tag;
+
+      document.getElementById("shotHistory").innerHTML = app.shotLog
+        .map(
+          (item) => `
+          <div class="history-row">
+            <span class="${item.who === "P1" ? "who-p1" : "who-p2"}">${item.who} [${item.bits}]</span>
+            <span>${item.move}</span>
+            <span>${item.prob}</span>
+          </div>
+        `
+        )
+        .join("");
+    }
+
+    function setInspectTarget(target) {
+      app.inspectTarget = target;
+      document.querySelectorAll("#inspectTargetSwitch .seg-btn").forEach((b) => {
+        b.classList.toggle("active", b.dataset.target === target);
+      });
+      syncSlidersToConfig(app.bench[target].config);
+      renderProbabilityPanel(target);
+      highlightActivePreset();
+      updateTelemetryUI(target);
+    }
+
+    function bindEvents() {
+      document.querySelectorAll("#modeSwitch .seg-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          sfx.ensure();
+          document.querySelectorAll("#modeSwitch .seg-btn").forEach((b) => b.classList.remove("active"));
+          btn.classList.add("active");
+          app.mode = btn.dataset.mode;
+          document.getElementById("humanControlsBar").style.display =
+            app.mode === "human_vs_gbs" ? "flex" : "none";
+          setInspectTarget(app.mode === "gbs_vs_gbs" ? "p1" : "p2");
+          resetRound(false);
+        });
+      });
+
+      document.querySelectorAll("#inspectTargetSwitch .seg-btn").forEach((btn) => {
+        btn.addEventListener("click", () => setInspectTarget(btn.dataset.target));
+      });
+
+      document.getElementById("adaptiveAiToggle").addEventListener("change", (e) => {
+        app.adaptiveAi = e.target.checked;
+      });
+
+      document.getElementById("sampleIntervalSelect").addEventListener("change", (e) => {
+        app.sampleIntervalMs = parseInt(e.target.value, 10);
+      });
+
+      document.getElementById("soundToggleBtn").addEventListener("click", (e) => {
+        sfx.enabled = !sfx.enabled;
+        e.target.textContent = sfx.enabled ? "🔊 音效" : "🔇 静音";
+        if (sfx.enabled) sfx.guard();
+      });
+
+      document.getElementById("pauseBtn").addEventListener("click", (e) => {
+        app.paused = !app.paused;
+        e.target.textContent = app.paused ? "▶ 继续对战" : "⏸ 暂停";
+      });
+
+      document.getElementById("resetMatchBtn").addEventListener("click", () => resetRound(true));
+      document.getElementById("manualPulseBtn").addEventListener("click", () => {
+        sfx.ensure();
+        triggerGBSSample(app.inspectTarget, true);
+      });
+
+      document.querySelectorAll(".pad-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          sfx.ensure();
+          if (app.mode !== "human_vs_gbs" || match.koBannerTimer > 0) return;
+          const found = ACTION_TABLE.find((a) => a.action_id === btn.dataset.act);
+          if (found) executeFighterAction(p1, p2, found, false);
+        });
+      });
+    }
+
+    let lastFrameMs = performance.now();
+    function gameLoop(nowMs) {
+      const dt = Math.min(50, nowMs - lastFrameMs);
+      lastFrameMs = nowMs;
+
+      if (!app.paused) {
+        if (match.beamFlashFrames > 0) match.beamFlashFrames--;
+        if (match.shakeFrames > 0) match.shakeFrames--;
+
+        if (match.hitstopFrames > 0) {
+          match.hitstopFrames--;
+        } else if (match.koBannerTimer > 0) {
+          match.koBannerTimer--;
+          updateProjectilesAndFX();
+          if (match.koBannerTimer === 0) resetRound(false);
+        } else {
+          match.timerAccumMs += dt;
+          if (match.timerAccumMs >= 1000) {
+            match.timerAccumMs -= 1000;
+            if (match.timer > 0) {
+              match.timer--;
+              if (match.timer === 0) triggerKO(p1.hp >= p2.hp ? p1 : p2);
+            }
+          }
+
+          if (nowMs - match.lastSampleTime.p2 >= app.sampleIntervalMs) {
+            match.lastSampleTime.p2 = nowMs;
+            triggerGBSSample("p2");
+          }
+          if (app.mode === "gbs_vs_gbs" && nowMs - match.lastSampleTime.p1 >= app.sampleIntervalMs) {
+            match.lastSampleTime.p1 = nowMs + 90;
+            triggerGBSSample("p1");
+          }
+
+          updateFighterPhysics(p1, p2, app.mode === "human_vs_gbs");
+          updateFighterPhysics(p2, p1, false);
+          resolveFighterCollisionAndFacing();
+          updateProjectilesAndFX();
+        }
+      }
+
+      renderArena(nowMs);
+      renderOpticsSchematic();
+      requestAnimationFrame(gameLoop);
+    }
+
+    buildControlsUI();
+    bindEvents();
+    setInspectTarget("p2");
+    requestAnimationFrame(gameLoop);
+  })();
+  </script>
+</body>
+</html>

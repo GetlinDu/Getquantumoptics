@@ -29,12 +29,14 @@
 
 ### 快速启动 Flowersea
 
-```bash
-# 启动本地游戏服务并自动打开浏览器 (默认 http://127.0.0.1:8765)
-uv run --script flowersea/server.py --open
+- **零门槛纯 HTML 即开即玩版（推荐）**：无需安装 Python 或任何依赖，直接在浏览器中双击打开 **[`flowersea/flowersea.html`](flowersea/flowersea.html)** 即可离线游玩（单文件内嵌完整 Cholesky-Torontonian 高斯玻色采样物理内核，单独分享该 `.html` 文件即可运行）。
+- **Python 后端与科研校验版**：
+  ```bash
+  # 启动本地 Python 服务并打开浏览器 (默认 http://127.0.0.1:8765)
+  uv run --script flowersea/server.py --open
 
-# 运行高斯光学物理基准与 256 态动作解码单元测试
-uv run --script flowersea/tests/test_gbs_fighter.py
-```
+  # 运行高斯光学物理基准与 256 态动作解码单元测试
+  uv run --script flowersea/tests/test_gbs_fighter.py
+  ```
 
 详细物理建模、探测器映射表与玩法说明请参见 **[`flowersea/README.md`](flowersea/README.md)**。
