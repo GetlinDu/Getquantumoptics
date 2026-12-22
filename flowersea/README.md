@@ -82,15 +82,30 @@ flowersea/
 └── README.md
 ```
 
-### 方式一：纯 HTML 单文件版（推荐 · 零部署门槛）
+### HTML 版两种打开与游玩方式（推荐 · 零部署门槛）
 
-无需安装 Python、无需配置环境或联网，直接在文件管理器中双击打开：
+> **说明**：在 GitHub 网页的代码列表中直接点击 `flowersea.html` 时，GitHub 出于安全机制默认只会展示 HTML 源代码，不会直接渲染网页。请按以下任一方式打开：
 
-- **[`flowersea/flowersea.html`](flowersea.html)**
+#### 方式一：从 GitHub 网站下载到本地玩 HTML（离线即开即玩）
 
-> 该单文件内嵌了基于高斯协方差主子式 Cholesky 分解与快速莫比乌斯变换的原生 JavaScript 精确 Torontonian 求解器（与 Python NumPy 双精度结果最大误差 `< 1e-14`，单次 256 态分布重算耗时 `< 0.2 ms`），并内置 Web Audio 合成街机打击与单光子探测音效，单独拷贝或转发这一个 `.html` 文件即可在任意电脑浏览器离线游玩。
+1. 在 GitHub 打开 **[`flowersea/flowersea.html`](flowersea.html)** 文件页，点击代码框右上角的 **下载按钮（`Download raw file` 图标 `↓`）** 将 `flowersea.html` 保存到本地电脑（或者通过仓库主页 `Code → Download ZIP` / `git clone` 下载到本地后进入 `flowersea/` 文件夹）；
+2. 在本地文件夹中找到 **`flowersea.html`** **双击打开**即可开始游戏（如果电脑默认关联成了记事本或代码编辑器，请 **右键文件 → 打开方式 → 选择 Microsoft Edge / Chrome / Safari / Firefox 浏览器**）。
 
-### 方式二：Python 本地服务与物理单元测试（面向科研扩展）
+> 该单文件内嵌了基于高斯协方差主子式 Cholesky 分解与快速莫比乌斯变换的原生 JavaScript 精确 Torontonian 求解器（与 Python NumPy 双精度结果最大误差 `< 1e-14`，单次 256 态分布重算耗时 `< 0.2 ms`），并内置 Web Audio 合成街机打击与单光子探测音效；无需安装 Python、无需联网，单独把这一个 `.html` 文件发给他人即可游玩。
+
+#### 方式二：在 GitHub 网页直接在线玩（开启 GitHub Pages 免下载）
+
+如果希望让别人连下载都不用、点击一个网页链接就能直接在浏览器里玩：
+
+1. 打开仓库页面 `https://github.com/GetlinDu/Getquantumoptics` → 点击顶部的 **`Settings`**；
+2. 左侧菜单点击 **`Pages`**；
+3. 在 `Build and deployment` → `Branch` 下拉框选择 **`master`**（目录保持 `/ (root)`），点击 **`Save`**；
+4. 等待约 1 分钟部署完成后，任何人访问下面这个网址就能**直接在浏览器在线开玩**：  
+   `https://getlindu.github.io/Getquantumoptics/flowersea/flowersea.html`
+
+---
+
+### 附：Python 本地服务与物理单元测试（面向科研扩展）
 
 在仓库根目录（已安装 [`uv`](https://docs.astral.sh/uv/)）执行：
 

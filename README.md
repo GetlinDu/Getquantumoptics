@@ -27,16 +27,30 @@
   <img src="flowersea/assets/gameplay.png" alt="Flowersea 量子拳皇实机界面与实时 GBS 光路" width="920" />
 </p>
 
-### 快速启动 Flowersea
+### 如何打开与游玩 Flowersea（纯 HTML 零门槛版）
 
-- **零门槛纯 HTML 即开即玩版（推荐）**：无需安装 Python 或任何依赖，直接在浏览器中双击打开 **[`flowersea/flowersea.html`](flowersea/flowersea.html)** 即可离线游玩（单文件内嵌完整 Cholesky-Torontonian 高斯玻色采样物理内核，单独分享该 `.html` 文件即可运行）。
-- **Python 后端与科研校验版**：
-  ```bash
-  # 启动本地 Python 服务并打开浏览器 (默认 http://127.0.0.1:8765)
-  uv run --script flowersea/server.py --open
+> **说明**：在 GitHub 网页文件列表中直接点击 `flowersea.html` 时，GitHub 默认只会展示 HTML 源代码而不会直接运行网页。请使用以下两种方式之一打开游戏：
 
-  # 运行高斯光学物理基准与 256 态动作解码单元测试
-  uv run --script flowersea/tests/test_gbs_fighter.py
-  ```
+#### 1. 从 GitHub 下载到本地浏览器游玩（离线即开即玩）
+1. 在 GitHub 仓库中点击进入 **[`flowersea/flowersea.html`](flowersea/flowersea.html)** 页面，点击代码框右上角的 **下载按钮（`Download raw file` 图标 `↓`）** 将文件保存到本地电脑（或通过 `Code → Download ZIP` / `git clone` 下载仓库后进入 `flowersea` 文件夹）；
+2. 在电脑本地文件夹中找到下载好的 **`flowersea.html`** **双击打开**即可游玩（若系统默认关联了记事本或代码编辑器，请 **右键 → 打开方式 → 选择 Microsoft Edge / Chrome / Safari / Firefox 浏览器**）；
+3. 无需安装 Python 或任何依赖，单文件已内嵌完整的 Cholesky-Torontonian 高斯玻色采样物理内核与合成音效，单独转发该 `.html` 文件即可在任意电脑离线运行。
+
+#### 2. 在 GitHub 网页直接在线游玩（GitHub Pages 免下载）
+如果你想让任何人无需下载、点开网址就能直接在网页里玩，可开启仓库的 **GitHub Pages**：
+1. 打开仓库页面 `https://github.com/GetlinDu/Getquantumoptics` → 点击顶部的 **`Settings`**；
+2. 左侧菜单点击 **`Pages`**；
+3. 在 `Build and deployment` → `Branch` 下拉框选择 **`master`**（目录保持 `/ (root)`），点击 **`Save`**；
+4. 等待约 1 分钟部署完成后，访问以下网址即可**直接在浏览器在线开玩**：  
+   `https://getlindu.github.io/Getquantumoptics/flowersea/flowersea.html`
+
+#### 附：Python 后端与科研单元测试（可选）
+```bash
+# 启动本地 Python 服务并打开浏览器 (默认 http://127.0.0.1:8765)
+uv run --script flowersea/server.py --open
+
+# 运行高斯光学物理基准与 256 态动作解码单元测试
+uv run --script flowersea/tests/test_gbs_fighter.py
+```
 
 详细物理建模、探测器映射表与玩法说明请参见 **[`flowersea/README.md`](flowersea/README.md)**。
