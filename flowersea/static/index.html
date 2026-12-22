@@ -3,22 +3,25 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Flowersea · 量子拳皇：高斯玻色采样战纪 | QUANTUM KOF: GBS ARENA</title>
+  <title>Flowersea v2 · 量子拳皇：高斯玻色采样战纪 | QUANTUM KOF: GBS ARENA</title>
   <link rel="stylesheet" href="/style.css" />
 </head>
 <body>
   <header class="topbar">
     <div class="brand">
-      <span class="badge-quantum">FLOWERSEA · GBS ħ=2</span>
-      <h1>量子拳皇 <span class="sub">高斯玻色采样战纪</span></h1>
+      <span class="badge-quantum">FLOWERSEA v2.0 · GBS ħ=2</span>
+      <div class="brand-title-wrap">
+        <h1>量子拳皇 <span class="sub">高斯玻色采样战纪</span></h1>
+        <span class="sys-telemetry">PHOTONIC QUANTUM COMBAT ENGINE // 8-MODE TORONTONIAN SOLVER // 60FPS</span>
+      </div>
     </div>
 
     <div class="top-controls">
       <div class="segmented" id="modeSwitch">
-        <button class="seg-btn active" data-mode="human_vs_gbs" title="玩家键盘操控 P1，对战由 GBS 单光子探测实时驱动的 P2 量子人机">
+        <button type="button" class="seg-btn active" data-mode="human_vs_gbs" title="玩家键盘操控 P1，对战由 GBS 单光子探测实时驱动的 P2 量子人机">
           🎮 玩家手操 vs GBS人机
         </button>
-        <button class="seg-btn" data-mode="gbs_vs_gbs" title="双方均由各自的 4模压缩真空 GBS 光路实时采样驱动，玩家实时调控 P1 光路参数">
+        <button type="button" class="seg-btn" data-mode="gbs_vs_gbs" title="双方均由各自的 4模压缩真空 GBS 光路实时采样驱动，玩家实时调控 P1 光路参数">
           🔬 双GBS光路博弈
         </button>
       </div>
@@ -37,60 +40,59 @@
         </select>
       </div>
 
-      <button class="btn btn-accent" id="pauseBtn">⏸ 暂停</button>
-      <button class="btn btn-primary" id="resetMatchBtn">↻ 重开回合</button>
+      <button type="button" class="btn" id="soundToggleBtn" title="开关内置 Web Audio 合成街机与单光子探测音效">🔊 音效</button>
+      <button type="button" class="btn btn-accent" id="pauseBtn">⏸ 暂停</button>
+      <button type="button" class="btn btn-primary" id="resetMatchBtn">↻ 重开回合</button>
     </div>
   </header>
 
   <main class="layout">
-    <!-- Left / Main Column: Fighting Arena + Live GBS Optical Schematic -->
+    <!-- Left / Main Column: Cyber-Quantum Fighting Arena + Si3N4 Photonic GBS Chip -->
     <section class="stage-column">
       <div class="arena-card">
-        <canvas id="arenaCanvas" width="1120" height="430"></canvas>
+        <canvas id="arenaCanvas" width="1120" height="445"></canvas>
 
-        <!-- Touch / Quick Arcade Pad & Key Hints -->
         <div class="controls-bar" id="humanControlsBar">
           <div class="key-hints">
-            <span class="hint-title">P1 键盘操作：</span>
-            <span><kbd>A</kbd><kbd>D</kbd> 后退/前进</span>
-            <span><kbd>W</kbd> 上跳</span>
-            <span><kbd>S</kbd> 下蹲</span>
-            <span><kbd>J</kbd> 出拳 <small>(6J崩拳/2J升龙)</small></span>
-            <span><kbd>K</kbd> 出腿 <small>(4K退踢/2K扫腿/跳K飞踢)</small></span>
-            <span><kbd>L</kbd> 防守 <small>(L+J当身反击)</small></span>
-            <span><kbd>U</kbd> 特殊必杀 <small>(2U高斯洪流炮)</small></span>
+            <span class="hint-title">P1 COMBAT DECK //</span>
+            <span><kbd>A</kbd><kbd>D</kbd> 退/进</span>
+            <span><kbd>W</kbd> 跳跃</span>
+            <span><kbd>S</kbd> 下潜</span>
+            <span><kbd>J</kbd> 苍炎拳 <small>(6J崩拳/2J升龙)</small></span>
+            <span><kbd>K</kbd> 战技腿 <small>(4K退踢/2K扫堂/跳K飞踢)</small></span>
+            <span><kbd>L</kbd> 相位盾 <small>(L+J当身反击)</small></span>
+            <span><kbd>U</kbd> 量子必杀 <small>(2U高斯洪流炮)</small></span>
           </div>
           <div class="quick-pad">
-            <button class="pad-btn" data-act="jab_punch">拳 (J)</button>
-            <button class="pad-btn" data-act="mid_kick">腿 (K)</button>
-            <button class="pad-btn" data-act="photon_guard">防 (L)</button>
-            <button class="pad-btn special" data-act="vacuum_wave">必杀波 (U)</button>
-            <button class="pad-btn super" data-act="gaussian_beam_super">超必杀 (2U)</button>
+            <button type="button" class="pad-btn" data-act="jab_punch">拳 (J)</button>
+            <button type="button" class="pad-btn" data-act="mid_kick">腿 (K)</button>
+            <button type="button" class="pad-btn" data-act="photon_guard">防 (L)</button>
+            <button type="button" class="pad-btn special" data-act="vacuum_wave">真空波 (U)</button>
+            <button type="button" class="pad-btn super" data-act="gaussian_beam_super">洪流超必杀 (2U)</button>
           </div>
         </div>
       </div>
 
-      <!-- Live GBS Optical Schematic -->
       <div class="optics-card">
         <div class="card-header">
           <div class="header-left">
-            <h2>实时高斯玻色采样光路与一分为二单光子探测阵列</h2>
+            <span class="chip-tag">Si₃N₄ QPU</span>
+            <h2>高斯玻色采样光量子芯片与 1:2 单光子探测阵列</h2>
             <span class="tactic-banner" id="liveTacticBanner">当前光路：四模均衡干涉光路</span>
           </div>
           <div class="header-right">
             <div class="segmented small" id="inspectTargetSwitch">
-              <button class="seg-btn" data-target="p1">观测 P1 光路</button>
-              <button class="seg-btn active" data-target="p2">观测 P2 人机光路</button>
+              <button type="button" class="seg-btn" data-target="p1">P1 芯片通道</button>
+              <button type="button" class="seg-btn active" data-target="p2">P2 人机芯片</button>
             </div>
-            <button class="btn btn-small" id="manualPulseBtn" title="立即向当前观测的 GBS 装置触发一次单光子探测脉冲并驱动角色动作">
-              ⚡ 单次脉冲触发
+            <button type="button" class="btn btn-small" id="manualPulseBtn" title="立即向当前观测的 GBS 装置触发一次单光子探测脉冲并驱动角色动作">
+              ⚡ 注入单次激光脉冲
             </button>
           </div>
         </div>
 
-        <canvas id="opticsCanvas" width="1120" height="310"></canvas>
+        <canvas id="opticsCanvas" width="1120" height="315"></canvas>
 
-        <!-- Latest Shot Banner -->
         <div class="shot-telemetry" id="shotTelemetry">
           <div class="shot-bits" id="latestBitsDisplay">
             等待首次激光脉冲采样...
@@ -101,63 +103,60 @@
             <span class="prob-pill" id="latestSampleProb">P = --%</span>
           </div>
           <div class="shot-physics" id="latestQuantumTag">
-            4路压缩真空态 S(rᵢ,φᵢ)|0⟩ → 6分束器 Clements 干涉网络 → 4组 50:50 一分为二单光子阈值探测器
+            4路压缩真空态 S(rᵢ,φᵢ)|0⟩ → 6分束器 Clements 干涉网格 → 4组 50:50 一分为二 SNSPD 单光子探测器
           </div>
         </div>
       </div>
     </section>
 
-    <!-- Right Column: Optical Parameters, Exact Torontonian Distribution & Lab Decoder -->
+    <!-- Right Column: Holographic Optical Controls & 256-State Torontonian Telemetry -->
     <aside class="inspector-column">
-      <!-- Optical Bench Controls -->
       <div class="panel-card">
         <div class="panel-header">
-          <h3>光路参数调控台 <span id="editingTargetLabel" class="target-tag">当前调节: P2 人机</span></h3>
-          <span class="photon-badge" id="meanPhotonBadge">⟨N⟩ = 1.42</span>
+          <h3>量子态与干涉仪调控台 <span id="editingTargetLabel" class="target-tag">调节: P2 人机</span></h3>
+          <span class="photon-badge" id="meanPhotonBadge">⟨N⟩ = 1.52</span>
         </div>
 
         <div class="preset-section">
-          <label class="sec-label">量子战术预设态（一键切换分束器与压缩态）</label>
+          <label class="sec-label">量子战术预设态（一键重构压缩源与 MZI 分束网络）</label>
           <div class="preset-grid" id="presetGrid"></div>
         </div>
 
         <div class="sliders-section">
           <div class="slider-group-title">
-            <span>4路连续变量压缩真空输入 S(rₘ, φₘ)|0⟩</span>
-            <small>过高 r 会导致 ≥5 探测器齐响触发【量子过载】</small>
+            <span>4路连续变量压缩真空源 S(rₘ, φₘ)|0⟩</span>
+            <small>⚠ 过高压缩 r 将引发 ≥5 探测器齐响【量子过载破绽】</small>
           </div>
           <div id="squeezingSliders" class="sliders-list"></div>
 
           <div class="slider-group-title">
-            <span>Clements 分束器网络角度 θ₁..θ₆ & 探测效率 η</span>
-            <small>sin²θ 为分束反射耦合率</small>
+            <span>Clements MZI 分束器 θ₁..θ₆ & 探测效率 η</span>
+            <small>反射耦合率 R = sin²θ · 相位调控双模纠缠</small>
           </div>
           <div id="bsSliders" class="sliders-list compact"></div>
         </div>
       </div>
 
-      <!-- Exact 256-Pattern Torontonian Probability Breakdown -->
       <div class="panel-card">
         <div class="panel-header">
-          <h3>精确 Torontonian 动作概率分布 (256态)</h3>
-          <span class="sub-note">无截断解析解</span>
+          <h3>256态 Torontonian 概率分布</h3>
+          <span class="sub-note">EXACT ANALYTIC</span>
         </div>
         <div id="categoryBars" class="prob-bars"></div>
 
-        <div class="top-moves-header">当前光路最高频派生招式 Top 5</div>
+        <div class="top-moves-header">当前量子态最高频派生武技 TOP 5</div>
         <div id="topMovesList" class="top-moves-list"></div>
       </div>
 
-      <!-- Interactive 8-Detector Coincidence Decoder Lab & Rolling Shot Log -->
       <div class="panel-card">
         <div class="panel-header">
-          <h3>单光子符合事件手动解码器 & 采样日志</h3>
+          <h3>SNSPD 符合计数解码器 & 脉冲流</h3>
         </div>
-        <p class="tiny-help">点击下方 8 个单光子探测器模拟一次符合响应样本，即时查看角色解码动作：</p>
+        <p class="tiny-help">点击下方 8 路单光子探测器模拟符合响应样本，即时检视武技解码：</p>
         <div class="manual-detectors-grid" id="manualDetectorsGrid"></div>
         <div class="manual-decoded-box" id="manualDecodedBox"></div>
 
-        <div class="top-moves-header">最近 GBS 探测脉冲样本流</div>
+        <div class="top-moves-header">实时单光子探测事件样本流</div>
         <div class="shot-history" id="shotHistory"></div>
       </div>
     </aside>

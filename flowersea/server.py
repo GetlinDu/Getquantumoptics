@@ -173,6 +173,15 @@ class FlowerseaRequestHandler(BaseHTTPRequestHandler):
         if path == "/api/health":
             self._send_json({"ok": True, "project": "flowersea"})
             return
+        if path == "/flowersea.html":
+            standalone = (PROJECT_ROOT / "flowersea.html").read_bytes()
+            self.send_response(HTTPStatus.OK)
+            self.send_header("Content-Type", "text/html; charset=utf-8")
+            self.send_header("Content-Length", str(len(standalone)))
+            self.send_header("Cache-Control", "no-cache")
+            self.end_headers()
+            self.wfile.write(standalone)
+            return
         self._serve_static(path)
 
     def do_POST(self) -> None:
