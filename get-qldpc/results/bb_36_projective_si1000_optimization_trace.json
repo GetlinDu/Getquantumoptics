@@ -1,0 +1,586 @@
+{
+  "summary": {
+    "code": "BB-[[36,4,6]]",
+    "encoding_mode": "projective",
+    "baseline_depth": 12,
+    "optimized_depth": 7,
+    "baseline_4cycles": 935262,
+    "optimized_4cycles": 365832,
+    "cycle4_reduction_pct": 60.88,
+    "baseline_w3_hazards": 0,
+    "optimized_w3_hazards": 0,
+    "baseline_w4_hazards": 0,
+    "optimized_w4_hazards": 0,
+    "optimized_decoder": {
+      "bp_schedule": "serial",
+      "nms_alpha": 0.85,
+      "bp_damping": 0.2,
+      "cycle4_damping": 0.12,
+      "relay_legs": 4,
+      "osd_order": 8
+    },
+    "optimization_time_sec": 25.94
+  },
+  "optimized_schedule_params": {
+    "tx": [
+      5,
+      1,
+      2,
+      6,
+      3,
+      0
+    ],
+    "tz": [
+      0,
+      3,
+      6,
+      1,
+      4,
+      5
+    ]
+  },
+  "stage1_history": [
+    {
+      "step": 0,
+      "schedule_idx": 1520,
+      "depth": 7,
+      "total_4cycles": 495936,
+      "w3_logical_count": 0,
+      "w4_logical_count": 0,
+      "surrogate_cost": 0.053145201737790464
+    },
+    {
+      "step": 1,
+      "schedule_idx": 3105,
+      "depth": 7,
+      "total_4cycles": 461412,
+      "w3_logical_count": 0,
+      "w4_logical_count": 0,
+      "surrogate_cost": 0.04962498717788928
+    },
+    {
+      "step": 2,
+      "schedule_idx": 3969,
+      "depth": 7,
+      "total_4cycles": 572742,
+      "w3_logical_count": 0,
+      "w4_logical_count": 0,
+      "surrogate_cost": 0.06110996428436264
+    },
+    {
+      "step": 3,
+      "schedule_idx": 5466,
+      "depth": 7,
+      "total_4cycles": 713808,
+      "w3_logical_count": 0,
+      "w4_logical_count": 0,
+      "surrogate_cost": 0.07572614666365378
+    },
+    {
+      "step": 4,
+      "schedule_idx": 3015,
+      "depth": 7,
+      "total_4cycles": 643752,
+      "w3_logical_count": 0,
+      "w4_logical_count": 0,
+      "surrogate_cost": 0.06850310392278768
+    },
+    {
+      "step": 5,
+      "schedule_idx": 2534,
+      "depth": 7,
+      "total_4cycles": 462726,
+      "w3_logical_count": 0,
+      "w4_logical_count": 0,
+      "surrogate_cost": 0.0496801123237395
+    },
+    {
+      "step": 6,
+      "schedule_idx": 6184,
+      "depth": 7,
+      "total_4cycles": 658638,
+      "w3_logical_count": 0,
+      "w4_logical_count": 0,
+      "surrogate_cost": 0.06998656271348822
+    },
+    {
+      "step": 7,
+      "schedule_idx": 5133,
+      "depth": 7,
+      "total_4cycles": 444366,
+      "w3_logical_count": 0,
+      "w4_logical_count": 0,
+      "surrogate_cost": 0.0479114375471878
+    },
+    {
+      "step": 8,
+      "schedule_idx": 4376,
+      "depth": 7,
+      "total_4cycles": 576450,
+      "w3_logical_count": 0,
+      "w4_logical_count": 0,
+      "surrogate_cost": 0.06148285445623479
+    },
+    {
+      "step": 9,
+      "schedule_idx": 5574,
+      "depth": 7,
+      "total_4cycles": 613674,
+      "w3_logical_count": 0,
+      "w4_logical_count": 0,
+      "surrogate_cost": 0.06529269496946298
+    },
+    {
+      "step": 10,
+      "schedule_idx": 3809,
+      "depth": 7,
+      "total_4cycles": 390888,
+      "w3_logical_count": 0,
+      "w4_logical_count": 0,
+      "surrogate_cost": 0.042293861804007904
+    },
+    {
+      "step": 11,
+      "schedule_idx": 2361,
+      "depth": 7,
+      "total_4cycles": 627480,
+      "w3_logical_count": 0,
+      "w4_logical_count": 0,
+      "surrogate_cost": 0.06685454019505892
+    },
+    {
+      "step": 12,
+      "schedule_idx": 7253,
+      "depth": 7,
+      "total_4cycles": 553950,
+      "w3_logical_count": 0,
+      "w4_logical_count": 0,
+      "surrogate_cost": 0.05920511957761587
+    },
+    {
+      "step": 13,
+      "schedule_idx": 4467,
+      "depth": 7,
+      "total_4cycles": 469242,
+      "w3_logical_count": 0,
+      "w4_logical_count": 0,
+      "surrogate_cost": 0.05042116550340132
+    },
+    {
+      "step": 14,
+      "schedule_idx": 3957,
+      "depth": 7,
+      "total_4cycles": 384876,
+      "w3_logical_count": 0,
+      "w4_logical_count": 0,
+      "surrogate_cost": 0.04168180432972992
+    },
+    {
+      "step": 15,
+      "schedule_idx": 3803,
+      "depth": 7,
+      "total_4cycles": 389340,
+      "w3_logical_count": 0,
+      "w4_logical_count": 0,
+      "surrogate_cost": 0.04211951953198052
+    },
+    {
+      "step": 16,
+      "schedule_idx": 4057,
+      "depth": 7,
+      "total_4cycles": 669924,
+      "w3_logical_count": 0,
+      "w4_logical_count": 0,
+      "surrogate_cost": 0.07129862251805599
+    },
+    {
+      "step": 17,
+      "schedule_idx": 5053,
+      "depth": 7,
+      "total_4cycles": 583920,
+      "w3_logical_count": 0,
+      "w4_logical_count": 0,
+      "surrogate_cost": 0.06224761195577503
+    },
+    {
+      "step": 18,
+      "schedule_idx": 8196,
+      "depth": 7,
+      "total_4cycles": 392058,
+      "w3_logical_count": 0,
+      "w4_logical_count": 0,
+      "surrogate_cost": 0.0423222056430555
+    },
+    {
+      "step": 19,
+      "schedule_idx": 8130,
+      "depth": 7,
+      "total_4cycles": 487638,
+      "w3_logical_count": 0,
+      "w4_logical_count": 0,
+      "surrogate_cost": 0.052208284871265984
+    },
+    {
+      "step": 20,
+      "schedule_idx": 2931,
+      "depth": 7,
+      "total_4cycles": 648342,
+      "w3_logical_count": 0,
+      "w4_logical_count": 0,
+      "surrogate_cost": 0.06892693754908567
+    },
+    {
+      "step": 21,
+      "schedule_idx": 6752,
+      "depth": 7,
+      "total_4cycles": 365832,
+      "w3_logical_count": 0,
+      "w4_logical_count": 0,
+      "surrogate_cost": 0.039579985366740386
+    },
+    {
+      "step": 22,
+      "schedule_idx": 4786,
+      "depth": 7,
+      "total_4cycles": 601956,
+      "w3_logical_count": 0,
+      "w4_logical_count": 0,
+      "surrogate_cost": 0.06415360518827642
+    },
+    {
+      "step": 23,
+      "schedule_idx": 5913,
+      "depth": 7,
+      "total_4cycles": 687042,
+      "w3_logical_count": 0,
+      "w4_logical_count": 0,
+      "surrogate_cost": 0.07301775729285787
+    },
+    {
+      "step": 24,
+      "schedule_idx": 665,
+      "depth": 7,
+      "total_4cycles": 686160,
+      "w3_logical_count": 0,
+      "w4_logical_count": 0,
+      "surrogate_cost": 0.07298992027149598
+    },
+    {
+      "step": 25,
+      "schedule_idx": 4588,
+      "depth": 7,
+      "total_4cycles": 435672,
+      "w3_logical_count": 0,
+      "w4_logical_count": 0,
+      "surrogate_cost": 0.046947522123861565
+    },
+    {
+      "step": 26,
+      "schedule_idx": 6212,
+      "depth": 7,
+      "total_4cycles": 626616,
+      "w3_logical_count": 0,
+      "w4_logical_count": 0,
+      "surrogate_cost": 0.06680917618920149
+    },
+    {
+      "step": 27,
+      "schedule_idx": 3829,
+      "depth": 7,
+      "total_4cycles": 593532,
+      "w3_logical_count": 0,
+      "w4_logical_count": 0,
+      "surrogate_cost": 0.0632531338732124
+    },
+    {
+      "step": 28,
+      "schedule_idx": 6320,
+      "depth": 7,
+      "total_4cycles": 641340,
+      "w3_logical_count": 0,
+      "w4_logical_count": 0,
+      "surrogate_cost": 0.06825411439412297
+    },
+    {
+      "step": 29,
+      "schedule_idx": 4204,
+      "depth": 7,
+      "total_4cycles": 624438,
+      "w3_logical_count": 0,
+      "w4_logical_count": 0,
+      "surrogate_cost": 0.0665410338619965
+    },
+    {
+      "step": 30,
+      "schedule_idx": 6780,
+      "depth": 7,
+      "total_4cycles": 477090,
+      "w3_logical_count": 0,
+      "w4_logical_count": 0,
+      "surrogate_cost": 0.051237063569460284
+    },
+    {
+      "step": 31,
+      "schedule_idx": 6772,
+      "depth": 7,
+      "total_4cycles": 499932,
+      "w3_logical_count": 0,
+      "w4_logical_count": 0,
+      "surrogate_cost": 0.05361552144038336
+    },
+    {
+      "step": 32,
+      "schedule_idx": 6395,
+      "depth": 7,
+      "total_4cycles": 664506,
+      "w3_logical_count": 0,
+      "w4_logical_count": 0,
+      "surrogate_cost": 0.07062290795458274
+    },
+    {
+      "step": 33,
+      "schedule_idx": 2774,
+      "depth": 7,
+      "total_4cycles": 699138,
+      "w3_logical_count": 0,
+      "w4_logical_count": 0,
+      "surrogate_cost": 0.07425475732596401
+    },
+    {
+      "step": 34,
+      "schedule_idx": 1483,
+      "depth": 7,
+      "total_4cycles": 456822,
+      "w3_logical_count": 0,
+      "w4_logical_count": 0,
+      "surrogate_cost": 0.04908126252276273
+    },
+    {
+      "step": 35,
+      "schedule_idx": 5955,
+      "depth": 7,
+      "total_4cycles": 460854,
+      "w3_logical_count": 0,
+      "w4_logical_count": 0,
+      "surrogate_cost": 0.049514663005521944
+    },
+    {
+      "step": 36,
+      "schedule_idx": 6202,
+      "depth": 7,
+      "total_4cycles": 626022,
+      "w3_logical_count": 0,
+      "w4_logical_count": 0,
+      "surrogate_cost": 0.06665780986739125
+    },
+    {
+      "step": 37,
+      "schedule_idx": 5707,
+      "depth": 7,
+      "total_4cycles": 680976,
+      "w3_logical_count": 0,
+      "w4_logical_count": 0,
+      "surrogate_cost": 0.07241957616026745
+    },
+    {
+      "step": 38,
+      "schedule_idx": 731,
+      "depth": 7,
+      "total_4cycles": 639180,
+      "w3_logical_count": 0,
+      "w4_logical_count": 0,
+      "surrogate_cost": 0.06814330055280522
+    },
+    {
+      "step": 39,
+      "schedule_idx": 789,
+      "depth": 7,
+      "total_4cycles": 583956,
+      "w3_logical_count": 0,
+      "w4_logical_count": 0,
+      "surrogate_cost": 0.06226270452348996
+    }
+  ],
+  "stage2_history": [
+    {
+      "circuit_rank": 0,
+      "decoder_idx": 0,
+      "val_ler": 0.01,
+      "pure_bp_conv_rate": 0.928,
+      "mean_iters": 11.17,
+      "p99_cluster_size": 107.29,
+      "joint_loss": 0.012066074543746646,
+      "nms_alpha": 0.8,
+      "cycle4_damping": 0.08,
+      "total_4cycles": 365832
+    },
+    {
+      "circuit_rank": 0,
+      "decoder_idx": 1,
+      "val_ler": 0.008,
+      "pure_bp_conv_rate": 0.947,
+      "mean_iters": 10.397,
+      "p99_cluster_size": 147.23999999999972,
+      "joint_loss": 0.009839981582125604,
+      "nms_alpha": 0.85,
+      "cycle4_damping": 0.12,
+      "total_4cycles": 365832
+    },
+    {
+      "circuit_rank": 0,
+      "decoder_idx": 2,
+      "val_ler": 0.008,
+      "pure_bp_conv_rate": 0.935,
+      "mean_iters": 11.025,
+      "p99_cluster_size": 113.91999999999999,
+      "joint_loss": 0.009969805924584003,
+      "nms_alpha": 0.76,
+      "cycle4_damping": 0.06,
+      "total_4cycles": 365832
+    },
+    {
+      "circuit_rank": 0,
+      "decoder_idx": 3,
+      "val_ler": 0.01,
+      "pure_bp_conv_rate": 0.938,
+      "mean_iters": 12.957,
+      "p99_cluster_size": 155.51,
+      "joint_loss": 0.01204774284429357,
+      "nms_alpha": 0.88,
+      "cycle4_damping": 0.16,
+      "total_4cycles": 365832
+    },
+    {
+      "circuit_rank": 0,
+      "decoder_idx": 4,
+      "val_ler": 0.011,
+      "pure_bp_conv_rate": 0.914,
+      "mean_iters": 12.451,
+      "p99_cluster_size": 144.25000000000054,
+      "joint_loss": 0.013455331890767579,
+      "nms_alpha": 0.8182966664681852,
+      "cycle4_damping": 0.12588405685714088,
+      "total_4cycles": 365832
+    },
+    {
+      "circuit_rank": 0,
+      "decoder_idx": 5,
+      "val_ler": 0.009,
+      "pure_bp_conv_rate": 0.929,
+      "mean_iters": 13.407,
+      "p99_cluster_size": 230.99999999999991,
+      "joint_loss": 0.011409670496583538,
+      "nms_alpha": 0.9036793715741194,
+      "cycle4_damping": 0.1901605478099908,
+      "total_4cycles": 365832
+    },
+    {
+      "circuit_rank": 1,
+      "decoder_idx": 0,
+      "val_ler": 0.012,
+      "pure_bp_conv_rate": 0.929,
+      "mean_iters": 10.338,
+      "p99_cluster_size": 207.3500000000007,
+      "joint_loss": 0.014281394526952698,
+      "nms_alpha": 0.8,
+      "cycle4_damping": 0.08,
+      "total_4cycles": 384876
+    },
+    {
+      "circuit_rank": 1,
+      "decoder_idx": 1,
+      "val_ler": 0.014,
+      "pure_bp_conv_rate": 0.939,
+      "mean_iters": 9.665,
+      "p99_cluster_size": 192.79999999999995,
+      "joint_loss": 0.016049315525302532,
+      "nms_alpha": 0.85,
+      "cycle4_damping": 0.12,
+      "total_4cycles": 384876
+    },
+    {
+      "circuit_rank": 1,
+      "decoder_idx": 2,
+      "val_ler": 0.016,
+      "pure_bp_conv_rate": 0.934,
+      "mean_iters": 10.171,
+      "p99_cluster_size": 275.38,
+      "joint_loss": 0.018383058237073705,
+      "nms_alpha": 0.76,
+      "cycle4_damping": 0.06,
+      "total_4cycles": 384876
+    },
+    {
+      "circuit_rank": 2,
+      "decoder_idx": 0,
+      "val_ler": 0.016,
+      "pure_bp_conv_rate": 0.935,
+      "mean_iters": 10.134,
+      "p99_cluster_size": 165.54999999999993,
+      "joint_loss": 0.01805921922657952,
+      "nms_alpha": 0.8,
+      "cycle4_damping": 0.08,
+      "total_4cycles": 389340
+    },
+    {
+      "circuit_rank": 2,
+      "decoder_idx": 1,
+      "val_ler": 0.017,
+      "pure_bp_conv_rate": 0.944,
+      "mean_iters": 10.184,
+      "p99_cluster_size": 208.40000000000003,
+      "joint_loss": 0.01904403812636166,
+      "nms_alpha": 0.85,
+      "cycle4_damping": 0.12,
+      "total_4cycles": 389340
+    },
+    {
+      "circuit_rank": 2,
+      "decoder_idx": 2,
+      "val_ler": 0.017,
+      "pure_bp_conv_rate": 0.926,
+      "mean_iters": 10.741,
+      "p99_cluster_size": 1107.9000000000178,
+      "joint_loss": 0.021798469362745147,
+      "nms_alpha": 0.76,
+      "cycle4_damping": 0.06,
+      "total_4cycles": 389340
+    },
+    {
+      "circuit_rank": 3,
+      "decoder_idx": 0,
+      "val_ler": 0.012,
+      "pure_bp_conv_rate": 0.945,
+      "mean_iters": 9.454,
+      "p99_cluster_size": 196.82000000000005,
+      "joint_loss": 0.01395187717864924,
+      "nms_alpha": 0.8,
+      "cycle4_damping": 0.08,
+      "total_4cycles": 390888
+    },
+    {
+      "circuit_rank": 3,
+      "decoder_idx": 1,
+      "val_ler": 0.013,
+      "pure_bp_conv_rate": 0.941,
+      "mean_iters": 9.666,
+      "p99_cluster_size": 150.04000000000002,
+      "joint_loss": 0.014897730664488018,
+      "nms_alpha": 0.85,
+      "cycle4_damping": 0.12,
+      "total_4cycles": 390888
+    },
+    {
+      "circuit_rank": 3,
+      "decoder_idx": 2,
+      "val_ler": 0.015,
+      "pure_bp_conv_rate": 0.935,
+      "mean_iters": 9.98,
+      "p99_cluster_size": 220.54999999999902,
+      "joint_loss": 0.01719937636165577,
+      "nms_alpha": 0.76,
+      "cycle4_damping": 0.06,
+      "total_4cycles": 390888
+    }
+  ]
+}

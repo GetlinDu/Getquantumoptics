@@ -7,6 +7,9 @@ node_modules
 .cache
 .temp
 venv/
+.venv/
+.pytest_cache/
+.pytest_tmp/
 build/
 dist/
 *.egg-info

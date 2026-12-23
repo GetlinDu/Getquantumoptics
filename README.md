@@ -11,6 +11,7 @@
 - **[`docs/cv-frameworks.md`](docs/cv-frameworks.md)**：连续变量量子光学编程框架调研与本机交叉验证（涵盖 DeepQuantum、Piquasso、PennyLane、Strawberry Fields 等在有损压缩真空、Kerr 非高斯相位门与多模 Fock 截断上的数值对照，代码见 [`docs/cv_framework_check.py`](docs/cv_framework_check.py)）。
 - **[`Getquantumopticslib/`](Getquantumopticslib/)**：核心 Python 量子光学模拟包模块目录。
 - **[`flowersea/`](flowersea/)**：**Flowersea（量子拳皇：高斯玻色采样战纪）**——基于四模连续变量高斯玻色采样（GBS）与一分为二单光子探测器阵列的《拳皇》风格实时格斗游戏。
+- **[`get-qldpc/`](get-qldpc/)**：**get-qldpc（QLDPC 容错编码线路与低复杂度解码联合优化框架）**——面向二元自行车码（BB 码）与超图乘积码（HGP 码）等量子低密度奇偶校验码，联合优化容错态制备/综合症测量线路调度与短环感知 `Cycle-Relay-LSD` 低复杂度解码算法。
 
 ---
 
@@ -54,3 +55,28 @@ uv run --script flowersea/tests/test_gbs_fighter.py
 ```
 
 详细物理建模、探测器映射表与玩法说明请参见 **[`flowersea/README.md`](flowersea/README.md)**。
+
+---
+
+## 特色子项目：get-qldpc（QLDPC 容错编码线路与低复杂度解码联合优化）
+
+[`get-qldpc`](get-qldpc/README.md) 是一套面向量子纠错算法研究的**端到端 QLDPC 容错编码/测量线路与退化破缺低复杂度解码联合优化（Circuit-Decoder Co-Design）** 算法程序：
+
+- **双模态容错编码线路综合**：同时支持 **投影式容错态制备（`projective`）**（涵盖权重-6 BB 码全部 8,496 种深度 7 最优交错 CNOT 调度及一般 CSS 码 Kőnig 最优二分图边着色）与 **主元稀疏化相干幺正编码 + 容错验证（`coherent_verified`）**，严格校验海森堡辅助比特非纠缠对易不变量并编译为 `Stim` 线路级噪声模型（`SI1000` / `uniform` 等）。
+- **时空 DEM 短环谱与 64 位 Zobrist 逻辑陷阱普查**：在毫秒内精确统计时空检测器错误模型（DEM）超图的概率加权 4-环分布，并利用 64 位 Zobrist 综合症异或哈希快速筛除钩子错误（Hook Error）引发的低阶无综合症逻辑故障。
+- **短环感知 `Cycle-Relay-LSD` 低复杂度解码器**：融合局部短环度自适应阻尼、严格 `O(|E|)` 水平分层串行 Min-Sum、无序记忆接力（Relay-BP）与边界隔离的局部连通簇分治 `OSD-CS`，使 `>95%–99%` 的样本免除矩阵高斯消元。
+- **显著的联合增益**：在 `BB-[[36,4,6]]` 码的 `SI1000` 超导线路级噪声实测中，相比基准线路 + 全局 `BP-OSD`，`get-qldpc` 将 CNOT 深度由 12 降至 **7**、时空 DEM 4-环削减 **60.9%**，在 `p = 0.001` 下将逻辑错误率降低 **29 倍**、99% 分位消元矩阵列数缩小 **140 倍**，并将拟合有效纠错距离从塌缩的 `3.99` 恢复至理论满码距 **`6.17`**。
+
+<p align="center">
+  <img src="get-qldpc/results/bb_36_projective_si1000.png" alt="get-qldpc BB-[[36,4,6]] 线路-解码联合优化对比" width="920" />
+</p>
+
+```bash
+# 进入子项目运行全量单元测试与联合优化基准评测
+cd get-qldpc
+uv sync --python 3.12 --extra dev
+uv run pytest -v
+uv run get-qldpc --code bb_36 --encoding-mode projective --noise-model si1000 --rounds 3
+```
+
+详细数学原理、各模块 API 与完整命令行参数说明请参见 **[`get-qldpc/README.md`](get-qldpc/README.md)**。
